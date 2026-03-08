@@ -128,7 +128,7 @@ int32_t  WriteBlockResidualCavlc (SWelsFuncPtrList* pFuncList, int16_t* pCoffLev
   if (iCalRunLevelFlag) {
     int32_t iCount = 0;
     iTotalZeros = pFuncList->pfCavlcParamCal (pCoffLevel, uiRun, iLevel, &iTotalCoeffs, iEndIdx);
-    iCount = (iTotalCoeffs > 3) ? 3 : iTotalCoeffs;
+    iCount = (3 > iTotalCoeffs) ? 3 : iTotalCoeffs;
     for (i = 0; i < iCount ; i++) {
       if (WELS_ABS (iLevel[i]) == 1) {
         iTrailingOnes ++;
