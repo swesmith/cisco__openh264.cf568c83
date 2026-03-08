@@ -312,7 +312,7 @@ void WelsHadamardT4Dc_c (int16_t* pLumaDc, int16_t* pDct) {
  ****************************************************************************/
 void WelsDctT4_c (int16_t* pDct, uint8_t* pPixel1, int32_t iStride1, uint8_t* pPixel2, int32_t iStride2) {
   int16_t i, pData[16], s[4];
-  for (i = 0 ; i < 16 ; i += 4) {
+  
     const int32_t kiI1 = 1 + i;
     const int32_t kiI2 = 2 + i;
     const int32_t kiI3 = 3 + i;
@@ -335,7 +335,7 @@ void WelsDctT4_c (int16_t* pDct, uint8_t* pPixel1, int32_t iStride1, uint8_t* pP
     pDct[kiI2] = s[0] - s[1];
     pDct[kiI1] = (s[3] * (1 << 1)) + s[2];
     pDct[kiI3] = s[3] - (s[2] * (1 << 1));
-  }
+  
 
   /* vertical transform */
   for (i = 0 ; i < 4 ; i ++) {
