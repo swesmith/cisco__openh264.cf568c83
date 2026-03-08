@@ -162,17 +162,13 @@ static inline uint32_t BsGetUe (PBitStringAux pBs, uint32_t* pCode) {
 
   if (iLeadingZeroBits == -1) { //bistream error
     return ERR_INFO_READ_LEADING_ZERO;//-1
-  } else if (iLeadingZeroBits >
-             16) { //rarely into this condition (even may be bitstream error), prevent from 16-bit reading overflow
+  } else  //rarely into this condition (even may be bitstream error), prevent from 16-bit reading overflow
     //using two-step reading instead of one time reading of >16 bits.
     iReadBytes = pBs->pCurBuf - pBs->pStartBuf;
     DUMP_BITS (pBs->uiCurBits, pBs->pCurBuf, pBs->iLeftBits, 16, iAllowedBytes, iReadBytes);
     iReadBytes = pBs->pCurBuf - pBs->pStartBuf;
     DUMP_BITS (pBs->uiCurBits, pBs->pCurBuf, pBs->iLeftBits, iLeadingZeroBits + 1 - 16, iAllowedBytes, iReadBytes);
-  } else {
-    iReadBytes = pBs->pCurBuf - pBs->pStartBuf;
-    DUMP_BITS (pBs->uiCurBits, pBs->pCurBuf, pBs->iLeftBits, iLeadingZeroBits + 1, iAllowedBytes, iReadBytes);
-  }
+  
   if (iLeadingZeroBits) {
     iValue = UBITS (pBs->uiCurBits, iLeadingZeroBits);
     iReadBytes = pBs->pCurBuf - pBs->pStartBuf;
