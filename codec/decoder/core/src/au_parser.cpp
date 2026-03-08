@@ -454,8 +454,7 @@ bool CheckAccessUnitBoundaryExt (PNalUnitHeaderExt pLastNalHdrExt, PNalUnitHeade
     return true;
 
   // Subclause 7.4.1.2.4
-  if (pLastSliceHeader->iFrameNum != pCurSliceHeader->iFrameNum)
-    return true;
+  
   if (pLastSliceHeader->iPpsId != pCurSliceHeader->iPpsId)
     return true;
   if (pLastSliceHeader->pSps->iSpsId != pCurSliceHeader->pSps->iSpsId)
