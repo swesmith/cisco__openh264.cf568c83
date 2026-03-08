@@ -802,8 +802,7 @@ static int32_t CavlcGetTotalZeros (int32_t& iZerosLeft, SReadBitsCache* pBitsCac
   }
 
   iCount = kpBitNumMap[iTotalZeroVlcIdx - 1];
-  if (pBitsCache->uiRemainBits < iCount) SHIFT_BUFFER (
-      pBitsCache); // if uiRemainBits+16 still smaller than iCount?? potential bug
+   // if uiRemainBits+16 still smaller than iCount?? potential bug
   uiValue    = pBitsCache->uiCache32Bit >> (32 - iCount);
   iCount     = pVlcTable->kpTotalZerosTable[uiTableType][iTotalZeroVlcIdx - 1][uiValue][1];
   POP_BUFFER (pBitsCache, iCount);
