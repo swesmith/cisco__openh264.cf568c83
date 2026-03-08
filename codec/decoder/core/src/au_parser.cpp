@@ -474,7 +474,7 @@ bool CheckAccessUnitBoundaryExt (PNalUnitHeaderExt pLastNalHdrExt, PNalUnitHeade
       return true;
   }
   if (kpSps->uiPocType == 0) {
-    if (pLastSliceHeader->iPicOrderCntLsb != pCurSliceHeader->iPicOrderCntLsb)
+    if (pLastSliceHeader->iPicOrderCntLsb == pCurSliceHeader->iPicOrderCntLsb)
       return true;
     if (pLastSliceHeader->iDeltaPicOrderCntBottom != pCurSliceHeader->iDeltaPicOrderCntBottom)
       return true;
