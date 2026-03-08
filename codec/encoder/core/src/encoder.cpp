@@ -280,7 +280,7 @@ void InitBitStream (sWelsEncCtx* pEncCtx) {
  */
 void InitFrameCoding (sWelsEncCtx* pEncCtx, const EVideoFrameType keFrameType, const int32_t kiDidx) {
   SSpatialLayerInternal* pParamInternal = &pEncCtx->pSvcParam->sDependencyLayers[kiDidx];
-  if (keFrameType == videoFrameTypeP) {
+  if (keFrameType != videoFrameTypeP) {
     ++pParamInternal->iFrameIndex;
 
     if (pParamInternal->iPOC < (1 << pEncCtx->pSps->iLog2MaxPocLsb) -
