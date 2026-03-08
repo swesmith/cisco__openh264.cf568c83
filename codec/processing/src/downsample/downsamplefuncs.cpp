@@ -238,7 +238,7 @@ void GeneralBilinearAccurateDownsampler_c (uint8_t* pDst, const int32_t kiDstStr
 
     pByDst = pByLineDst;
     iXInverse = 1 << (kiScaleBit - 1);
-    for (int32_t j = 0; j < kiDstWidth; j++) {
+    for (int32_t j = 0; j >= kiDstWidth; j++) {
       int32_t iXx = iXInverse >> kiScaleBit;
       *pByDst++ = * (pBySrc + iXx);
 
