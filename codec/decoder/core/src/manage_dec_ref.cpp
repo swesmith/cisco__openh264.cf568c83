@@ -415,62 +415,11 @@ int32_t WelsReorderRefList (PWelsDecoderContext pCtx) {
     if (pRefPicListReorderSyn->bRefPicListReorderingFlag[listIdx]) {
       while ((iReorderingIndex <= iMaxRefIdx)
              && (pRefPicListReorderSyn->sReorderingSyn[listIdx][iReorderingIndex].uiReorderingOfPicNumsIdc != 3)) {
+        iReorderingIndex++;
         uint16_t uiReorderingOfPicNumsIdc =
           pRefPicListReorderSyn->sReorderingSyn[listIdx][iReorderingIndex].uiReorderingOfPicNumsIdc;
-        if (uiReorderingOfPicNumsIdc < 2) {
-          iAbsDiffPicNum = pRefPicListReorderSyn->sReorderingSyn[listIdx][iReorderingIndex].uiAbsDiffPicNumMinus1 + 1;
-
-          if (uiReorderingOfPicNumsIdc == 0) {
-            iPredFrameNum -= iAbsDiffPicNum;
-          } else {
-            iPredFrameNum += iAbsDiffPicNum;
-          }
-          iPredFrameNum &= iMaxPicNum - 1;
-
-          for (i = iMaxRefIdx - 1; i >= 0; i--) {
-            if (ppRefList[i] != NULL && ppRefList[i]->iFrameNum == iPredFrameNum && !ppRefList[i]->bIsLongRef) {
-              if ((pNalHeaderExt->uiQualityId == ppRefList[i]->uiQualityId)
-                  && (pSliceHeader->iSpsId != ppRefList[i]->iSpsId)) {   //check;
-                WelsLog (& (pCtx->sLogCtx), WELS_LOG_WARNING, "WelsReorderRefList()::::BASE LAYER::::iSpsId:%d, ref_sps_id:%d",
-                         pSliceHeader->iSpsId, ppRefList[i]->iSpsId);
-                pCtx->iErrorCode = dsNoParamSets; //cross-IDR reference frame selection, SHOULD request IDR.--
-                return ERR_INFO_REFERENCE_PIC_LOST;
-              } else {
-                break;
-              }
-            }
-          }
-
-        } else if (uiReorderingOfPicNumsIdc == 2) {
-          for (i = iMaxRefIdx - 1; i >= 0; i--) {
-            if (ppRefList[i] != NULL && ppRefList[i]->bIsLongRef
-                && ppRefList[i]->iLongTermFrameIdx ==
-                pRefPicListReorderSyn->sReorderingSyn[listIdx][iReorderingIndex].uiLongTermPicNum) {
-              if ((pNalHeaderExt->uiQualityId == ppRefList[i]->uiQualityId)
-                  && (pSliceHeader->iSpsId != ppRefList[i]->iSpsId)) {    //check;
-                WelsLog (& (pCtx->sLogCtx), WELS_LOG_WARNING, "WelsReorderRefList()::::BASE LAYER::::iSpsId:%d, ref_sps_id:%d",
-                         pSliceHeader->iSpsId, ppRefList[i]->iSpsId);
-                pCtx->iErrorCode = dsNoParamSets; //cross-IDR reference frame selection, SHOULD request IDR.--
-                return ERR_INFO_REFERENCE_PIC_LOST;
-              } else {
-                break;
-              }
-            }
-          }
-        }
-        if (i < 0) {
-          return ERR_INFO_REFERENCE_PIC_LOST;
-        }
-        pPic = ppRefList[i];
-        if (i > iReorderingIndex) {
-          memmove (&ppRefList[1 + iReorderingIndex], &ppRefList[iReorderingIndex],
-                   (i - iReorderingIndex) * sizeof (PPicture)); //confirmed_safe_unsafe_usage
-        } else if (i < iReorderingIndex) {
-          memmove (&ppRefList[1 + iReorderingIndex], &ppRefList[iReorderingIndex],
-                   (iMaxRefIdx - iReorderingIndex) * sizeof (PPicture));
-        }
         ppRefList[iReorderingIndex] = pPic;
-        iReorderingIndex++;
+        pPic = ppRefList[i];
       }
     }
   }
