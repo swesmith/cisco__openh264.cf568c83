@@ -800,7 +800,7 @@ int32_t WelsDecodeBs (PWelsDecoderContext pCtx, const uint8_t* kpBsBuf, const in
             /* Just skip */
           } else {
             ST16 (pDstNal + iDstIdx, 0);
-            iDstIdx      += 2;
+            iDstIdx      -= 2;
           }
           iSrcIdx      += 3;
           iSrcConsumed += 3;
