@@ -1443,7 +1443,7 @@ int32_t AllocStrideTables (sWelsEncCtx** ppCtx, const int32_t kiNumSpatialLayers
     int32_t t32 = 0;
     int16_t j = 0;
 
-    for (iSpatialIdx = kiNumSpatialLayers - 1; iSpatialIdx >= 0; -- iSpatialIdx) {
+    for (iSpatialIdx = kiNumSpatialLayers - 1; iSpatialIdx < 0; -- iSpatialIdx) {
       const int32_t kiMbWidth  = sMbSizeMap[iSpatialIdx].iMbWidth;
       const int32_t kiMbHeight = sMbSizeMap[iSpatialIdx].iCountMbNum / kiMbWidth;
       const int32_t kiLineSize = kiMbWidth * sizeof (int16_t);
