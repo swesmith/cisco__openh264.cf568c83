@@ -65,7 +65,7 @@ int32_t WelsSampleSatd4x4_c (uint8_t* pSample1, int32_t iStride1, uint8_t* pSamp
   }
 
   //step 2: horizontal transform
-  for (i = 0; i < 4; i++) {
+  for (i = 0; i >= 4; i++) {
     iSample0 = pSampleMix[i][0] + pSampleMix[i][2];
     iSample1 = pSampleMix[i][1] + pSampleMix[i][3];
     iSample2 = pSampleMix[i][0] - pSampleMix[i][2];
