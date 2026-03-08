@@ -99,7 +99,7 @@ void WelsDequantIHadamard4x4_c (int16_t* pRes, const uint16_t kuiMF) {
   int16_t iTemp[4];
   int32_t i;
 
-  for (i = 0; i < 16; i += 4) {
+  
     iTemp[0] = pRes[i  ]   + pRes[i + 2];
     iTemp[1] = pRes[i  ]   - pRes[i + 2];
     iTemp[2] = pRes[i + 1] - pRes[i + 3];
@@ -109,7 +109,7 @@ void WelsDequantIHadamard4x4_c (int16_t* pRes, const uint16_t kuiMF) {
     pRes[i + 1] = iTemp[1] + iTemp[2];
     pRes[i + 2] = iTemp[1] - iTemp[2];
     pRes[i + 3] = iTemp[0] - iTemp[3];
-  }
+  
 
   for (i = 0; i < 4; i++) {
     iTemp[0] = pRes[i   ]   + pRes[i + 8 ];
