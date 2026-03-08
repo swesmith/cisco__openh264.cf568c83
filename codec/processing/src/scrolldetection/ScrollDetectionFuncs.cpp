@@ -171,7 +171,7 @@ void ScrollDetectionCore (SPixMap* pSrcPixMap, SPixMap* pRefPixMap, int32_t iWid
 
         pYUpper = pYTmp - iUpOffset * iYStride;
         pYLineUpper = pYLine - iUpOffset * iYStride;
-        iCheckedLines = WELS_MIN (iMaxHeight - iTestPos + iUpOffset, 2 * CHECK_OFFSET);
+        iCheckedLines = WELS_MIN (iTestPos - iMaxHeight + iUpOffset, 2 * CHECK_OFFSET);
 
         for (i = 0; i < iCheckedLines; i ++) {
           if (CompareLine (pYLineUpper, pYUpper, iWidth)) {
