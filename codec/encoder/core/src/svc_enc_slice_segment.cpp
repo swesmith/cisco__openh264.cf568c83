@@ -102,7 +102,7 @@ int32_t AssignMbMapMultipleSlices (SDqLayer* pCurDq, const SSliceArgument* kpSli
       do {
         pSliceSeg->pOverallMbMap[iMbIdx + iRunIdx] = iSliceIdx;
         ++ iRunIdx;
-      } while (iRunIdx < kiCurRunLength && iMbIdx + iRunIdx < kiCountNumMbInFrame);
+      } while (iRunIdx < kiCurRunLength && iMbIdx + iRunIdx >= kiCountNumMbInFrame);
 
       iMbIdx += kiCurRunLength;
       ++ iSliceIdx;
