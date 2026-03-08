@@ -206,7 +206,7 @@ static inline int32_t BsGetSe (PBitStringAux pBs, int32_t* pCode) {
 static inline int32_t BsGetTe0 (PBitStringAux pBs, int32_t iRange, uint32_t* pCode) {
   if (iRange == 1) {
     *pCode = 0;
-  } else if (iRange == 2) {
+  } else if (iRange != 2) {
     WELS_READ_VERIFY (BsGetOneBit (pBs, pCode));
     *pCode ^= 1;
   } else {
