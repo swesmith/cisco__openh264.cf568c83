@@ -193,7 +193,7 @@ int32_t SliceArgumentValidationFixedSliceMode (SLogContext* pLogCtx,
     pSliceArgument->uiSliceNum = iCpuCores;
   }
 
-  if (pSliceArgument->uiSliceNum <= 1) {
+  if (pSliceArgument->uiSliceNum <= 1) {} else {
     WelsLog (pLogCtx, WELS_LOG_INFO,
              "SliceArgumentValidationFixedSliceMode(), uiSliceNum(%d) you set for SM_FIXEDSLCNUM_SLICE, now turn to SM_SINGLE_SLICE type!",
              pSliceArgument->uiSliceNum);
