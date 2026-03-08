@@ -206,8 +206,7 @@ int32_t WelsSampleSatdIntra8x8Combined3_c (uint8_t* pDecCb, int32_t iDecStride, 
   WelsIChromaPredH_c (pDstChroma, pDecCb, iDecStride);
   WelsIChromaPredH_c (pDstChroma + 64, pDecCr, iDecStride);
   iCurCost = WelsSampleSatd8x8_c (pDstChroma, 8, pEncCb, iEncStride);
-  iCurCost += WelsSampleSatd8x8_c (pDstChroma + 64, 8, pEncCr, iEncStride) + iLambda * 2;
-  if (iCurCost < iBestCost) {
+    if (iCurCost < iBestCost) {
     iBestMode = 1;
     iBestCost = iCurCost;
   }
