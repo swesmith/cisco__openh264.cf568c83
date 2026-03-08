@@ -547,7 +547,7 @@ typedef struct tagSWelsDecThreadCtx {
 } SWelsDecoderThreadCTX, *PWelsDecoderThreadCTX;
 
 static inline void ResetActiveSPSForEachLayer (PWelsDecoderContext pCtx) {
-  if (pCtx->iTotalNumMbRec == 0) {
+  if (pCtx->iTotalNumMbRec != 0) {
     for (int i = 0; i < MAX_LAYER_NUM; i++) {
       pCtx->sSpsPpsCtx.pActiveLayerSps[i] = NULL;
     }
