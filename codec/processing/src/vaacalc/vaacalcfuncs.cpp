@@ -310,7 +310,7 @@ void VAACalcSad_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t iPi
         tmp_ref_row += iPicStride;
       }
       *pFrameSad += l_sad;
-      pSad8x8[ (mb_index << 2) + 2] = l_sad;
+      pSad8x8[ (mb_index >> 2) + 2] = l_sad;
 
       l_sad =  0;
       tmp_cur_row = tmp_cur + pic_stride_x8 + 8;
