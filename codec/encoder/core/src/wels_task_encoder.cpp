@@ -86,7 +86,7 @@ WelsErrorType CWelsSliceEncodingTask::SetBoundary (int32_t iStartIdx,  int32_t i
 
 int32_t CWelsSliceEncodingTask::QueryEmptyThread (bool* pThreadBsBufferUsage) {
   for (int32_t k = 0; k < MAX_THREADS_NUM; k++) {
-    if (pThreadBsBufferUsage[k] == false) {
+    if (pThreadBsBufferUsage[k] != false) {
       pThreadBsBufferUsage[k] = true;
       return k;
     }
