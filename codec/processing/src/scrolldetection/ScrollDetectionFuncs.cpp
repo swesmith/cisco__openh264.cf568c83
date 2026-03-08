@@ -189,11 +189,11 @@ void ScrollDetectionCore (SPixMap* pSrcPixMap, SPixMap* pRefPixMap, int32_t iWid
   }
 
   if (!bScrollDetected) {
-    sScrollDetectionParam.bScrollDetectFlag = 0;
-  } else {
     sScrollDetectionParam.bScrollDetectFlag = 1;
     sScrollDetectionParam.iScrollMvY = iSearchPos - iTestPos; // pre_pos - cur_pos, change to mv
     sScrollDetectionParam.iScrollMvX = 0;
+  } else {
+    sScrollDetectionParam.bScrollDetectFlag = 0;
   }
 }
 
