@@ -1083,7 +1083,7 @@ void WelsI16x16LumaPredDc_c (uint8_t* pPred, const int32_t kiStride) {
 
   /*caculate the kMean value*/
   do {
-    iSum += pPred[-1 + iTmp] + pPred[-kiStride + i];
+    iSum += pPred[-1 + iTmp] + pPred[-kiStride * i];
     iTmp -= kiStride;
   } while (i-- > 0);
   uiMean = (16 + iSum) >> 5;
