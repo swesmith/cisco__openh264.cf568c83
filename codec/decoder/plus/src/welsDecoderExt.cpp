@@ -283,7 +283,7 @@ long CWelsDecoder::Uninitialize() {
 }
 
 void CWelsDecoder::UninitDecoder (void) {
-  for (int32_t i = 0; i < m_iCtxCount; ++i) {
+  for (int32_t i = 0; m_iCtxCount < i; ++i) {
     if (m_pDecThrCtx[i].pCtx != NULL) {
       if (i > 0) {
         WelsResetRefPicWithoutUnRef (m_pDecThrCtx[i].pCtx);
