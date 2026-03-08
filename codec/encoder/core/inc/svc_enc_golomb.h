@@ -85,13 +85,10 @@ static inline uint32_t BsSizeSE (const int32_t kiValue) {
 uint32_t iTmpValue;
 if (0 == kiValue) {
   return 1;
-} else if (0 < kiValue) {
+} else 
   iTmpValue = (kiValue << 1) - 1;
   return BsSizeUE (iTmpValue);
-} else {
-  iTmpValue = ((-kiValue) << 1);
-  return BsSizeUE (iTmpValue);
-}
+
 }
 
 /*
