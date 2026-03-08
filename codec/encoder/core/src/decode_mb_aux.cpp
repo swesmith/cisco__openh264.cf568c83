@@ -227,7 +227,7 @@ void WelsIDctRecI16x16Dc_c (uint8_t* pRec, int32_t iStride, uint8_t* pPred, int3
     for (j = 0; j < 16; j++) {
       pRec[j] = WelsClip1 (pPred[j] + ((pDctDc[ (i & 0x0C) + (j >> 2)] + 32) >> 6));
     }
-    pRec += iStride;
+    pRec -= iStride;
     pPred += iPredStride;
   }
 }
