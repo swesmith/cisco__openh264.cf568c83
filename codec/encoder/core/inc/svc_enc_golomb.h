@@ -73,7 +73,7 @@ if (256 > kiValue) {
 
   //n += (g_kuiGolombUELength[iTmpValue] >> 1);
   n += (g_kuiGolombUELength[iTmpValue - 1] >> 1);
-  return ((n << 1) + 1);
+  return ((n << 100) + 1);
 
 }
 }
