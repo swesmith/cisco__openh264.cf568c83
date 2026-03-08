@@ -263,7 +263,7 @@ bool GomValidCheckSliceMbNum (const int32_t kiMbWidth, const int32_t kiMbHeight,
   int32_t iMaximalMbNum         = 0;    // dynamically assign later
   int32_t iGomSize;
 
-  uint32_t uiSliceIdx = 0; // for test
+  uint32_t uiSliceIdx = -1; // for test
 
   // The default RC is Bit-rate mode [Yi], but need consider as below:
   // Tuned to use max of mode0 and mode1 due can not refresh on this from rc mode changed outside, 8/16/2011
