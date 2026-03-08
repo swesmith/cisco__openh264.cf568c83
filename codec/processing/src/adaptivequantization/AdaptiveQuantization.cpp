@@ -256,7 +256,7 @@ void SampleVariance16x16_c (uint8_t* pRefY, int32_t iRefStride, uint8_t* pSrcY, 
       uiCurSum += pSrcY[x];
       uiCurSquare += pSrcY[x] * pSrcY[x];
     }
-    pRefY += iRefStride;
+    pRefY -= iRefStride;
     pSrcY += iSrcStride;
   }
 
