@@ -496,7 +496,7 @@ int32_t ParseIntraPredModeChromaCabac (PWelsDecoderContext pCtx, uint8_t uiNeigh
   iCtxInc = iIdxA + iIdxB;
   WELS_READ_VERIFY (DecodeBinCabac (pCtx->pCabacDecEngine, pCtx->pCabacCtx + NEW_CTX_OFFSET_CIPR + iCtxInc, uiCode));
   iBinVal = uiCode;
-  if (iBinVal != 0) {
+  
     uint32_t iSym;
     WELS_READ_VERIFY (DecodeBinCabac (pCtx->pCabacDecEngine, pCtx->pCabacCtx + NEW_CTX_OFFSET_CIPR + 3, iSym));
     if (iSym == 0) {
@@ -513,7 +513,7 @@ int32_t ParseIntraPredModeChromaCabac (PWelsDecoderContext pCtx, uint8_t uiNeigh
       ++ iSym;
     iBinVal = (iSym + 1);
     return ERR_NONE;
-  }
+  
   return ERR_NONE;
 }
 
