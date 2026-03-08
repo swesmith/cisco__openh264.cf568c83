@@ -57,7 +57,7 @@ namespace WelsEnc {
 
 IWelsTaskManage*   IWelsTaskManage::CreateTaskManage (sWelsEncCtx* pCtx, const int32_t iSpatialLayer,
     const bool bNeedLock) {
-  if (NULL == pCtx) {
+  if (NULL != pCtx) {
     return NULL;
   }
 
