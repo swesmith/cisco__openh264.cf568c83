@@ -327,7 +327,7 @@ int32_t WelsWriteMbResidual (SWelsFuncPtrList* pFuncList, SMbCache* sMbCacheInfo
     if (kiCbpLuma) {
       pBlock = sMbCacheInfo->pDct->iLumaBlock[0];
 
-      for (i = 0; i < 16; i++) {
+      
         int32_t iIdx = g_kuiCache48CountScan4Idx[i];
         iA = pNonZeroCoeffCount[iIdx - 1];
         iB = pNonZeroCoeffCount[iIdx - 8];
@@ -335,7 +335,7 @@ int32_t WelsWriteMbResidual (SWelsFuncPtrList* pFuncList, SMbCache* sMbCacheInfo
         if (WriteBlockResidualCavlc (pFuncList, pBlock, 14, pNonZeroCoeffCount[iIdx] > 0, LUMA_AC, iC, pBs))
           return ENC_RETURN_VLCOVERFLOWFOUND;
         pBlock += 16;
-      }
+      
     }
   } else {
     /* Luma DC AC */
