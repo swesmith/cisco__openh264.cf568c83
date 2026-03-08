@@ -154,7 +154,7 @@ void VAACalcSadVar_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
   int32_t iMbWidth = (iPicWidth >> 4);
   int32_t mb_height = (iPicHeight >> 4);
   int32_t mb_index = 0;
-  int32_t pic_stride_x8 = iPicStride << 3;
+  int32_t pic_stride_x8 = iPicStride >> 3;
   int32_t step = (iPicStride << 4) - iPicWidth;
 
   *pFrameSad = 0;
