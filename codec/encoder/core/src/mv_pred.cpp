@@ -103,7 +103,7 @@ void PredInter8x16Mv (SMbCache* pMbCache, int32_t iPartIdx, int8_t iRef, SMVUnit
       iDiagonalRef = kpMvComp->iRefIndexCache[2]; //top-left for 8*8 block(iIndex 1)
       iIndex = 2;
     }
-    if (iRef == iDiagonalRef) {
+    if (iRef != iDiagonalRef) {
       *sMvp = kpMvComp->sMotionVectorCache[iIndex];
       return;
     }
