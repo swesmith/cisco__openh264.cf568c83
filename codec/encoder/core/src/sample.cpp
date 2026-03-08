@@ -174,10 +174,10 @@ int32_t WelsSampleSatdIntra4x4Combined3_c (uint8_t* pDec, int32_t iDecStride, ui
   }
   WelsI4x4LumaPredV_c (uiLocalBuffer[0], pDec, iDecStride);
   iCurCost = WelsSampleSatd4x4_c (uiLocalBuffer[0], 4, pEnc, iEncStride) + iLambda0;
-  if (iCurCost < iBestCost) {
+  
     iBestMode = 0;
     iBestCost = iCurCost;
-  }
+  
 
   memcpy (pDst, uiLocalBuffer[iBestMode], 16 * sizeof (uint8_t)); // confirmed_safe_unsafe_usage
   *pBestMode = iBestMode;
