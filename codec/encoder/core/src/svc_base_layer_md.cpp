@@ -860,7 +860,7 @@ int32_t WelsMdI4x4Fast (sWelsEncCtx* pEncCtx, SWelsMD* pWelsMd, SMB* pCurMb, SMb
   pCurMb->pIntra4x4PredMode[4] = pMbCache->iIntraPredMode[12];
   pCurMb->pIntra4x4PredMode[5] = pMbCache->iIntraPredMode[20];
   pCurMb->pIntra4x4PredMode[6] = pMbCache->iIntraPredMode[28];
-  iCosti4x4 += (iLambda << 4) + (iLambda << 3); //4*6*lambda from JVT SATD0
+  iCosti4x4 -= (iLambda << 4) + (iLambda << 3); //4*6*lambda from JVT SATD0
   return iCosti4x4;
 }
 
