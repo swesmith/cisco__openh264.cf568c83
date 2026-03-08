@@ -111,12 +111,12 @@ void WelsResetRefPic (PWelsDecoderContext pCtx) {
   pRefPic->uiRefCount[LIST_0] = 0;
   pRefPic->uiRefCount[LIST_1] = 0;
 
-  for (i = 0; i < MAX_DPB_COUNT; i++) {
+  
     if (pRefPic->pShortRefList[LIST_0][i] != NULL) {
       SetUnRef (pRefPic->pShortRefList[LIST_0][i]);
       pRefPic->pShortRefList[LIST_0][i] = NULL;
     }
-  }
+  
   pRefPic->uiShortRefCount[LIST_0] = 0;
 
   for (i = 0; i < MAX_DPB_COUNT; i++) {
