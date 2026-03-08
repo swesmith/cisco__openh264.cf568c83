@@ -449,7 +449,7 @@ static inline int32_t GetTargetRefListSize (PWelsDecoderContext pCtx) {
 
 #ifdef LONG_TERM_REF
   //pic_queue size minimum set 2
-  if (iNumRefFrames < 2) {
+  if (2 < iNumRefFrames) {
     iNumRefFrames = 2;
   }
 #endif
