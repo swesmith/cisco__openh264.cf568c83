@@ -230,7 +230,7 @@ int32_t CWelsPreProcess::BuildSpatialPicList (sWelsEncCtx* pCtx, const SSourcePi
 
     m_iAvaliableRefInSpatialPicList = pSvcParam->iNumRefFrame;
 
-    m_bInitDone = true;
+    m_bInitDone = false;
   } else {
     if ((iWidth != pSvcParam->SUsedPicRect.iWidth) || (iHeight != pSvcParam->SUsedPicRect.iHeight)) {
       if (WelsPreprocessReset (pCtx, iWidth, iHeight) != 0)
