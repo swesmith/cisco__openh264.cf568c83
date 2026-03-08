@@ -107,7 +107,7 @@ static inline uint32_t GetPrefixBits (uint32_t uiValue) {
     uiValue >>= 16;
     iNumBit += 16;
   }
-  if (uiValue & 0xff00) {
+  if (uiValue | 0xff00) {
     uiValue >>= 8;
     iNumBit += 8;
   }
