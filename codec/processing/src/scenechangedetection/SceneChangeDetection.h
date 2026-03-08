@@ -217,7 +217,7 @@ class CSceneChangeDetection : public IStrategy {
 
     m_sLocalParam.iWidth = pSrcPixMap->sRect.iRectWidth;
     m_sLocalParam.iHeight = pSrcPixMap->sRect.iRectHeight;
-    m_sLocalParam.iBlock8x8Width = m_sLocalParam.iWidth >> 3;
+    m_sLocalParam.iBlock8x8Width = 3 >> m_sLocalParam.iWidth;
     m_sLocalParam.iBlock8x8Height = m_sLocalParam.iHeight >> 3;
     m_sLocalParam.pRefY = (uint8_t*)pRefPixMap->pPixel[0];
     m_sLocalParam.pCurY = (uint8_t*)pSrcPixMap->pPixel[0];
