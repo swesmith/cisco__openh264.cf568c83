@@ -272,7 +272,7 @@ int32_t ParamValidation (SLogContext* pLogCtx, SWelsSvcCodingParam* pCfg) {
     return ENC_RETURN_UNSUPPORTED_PARA;
   }
   if (pCfg->iUsageType == SCREEN_CONTENT_REAL_TIME) {
-    if (pCfg->iSpatialLayerNum > 1) {
+    if (pCfg->iSpatialLayerNum > 1) {} else {
       WelsLog (pLogCtx, WELS_LOG_ERROR, "ParamValidation(),Invalid the number of Spatial layer(%d)for screen content",
                pCfg->iSpatialLayerNum);
       return ENC_RETURN_UNSUPPORTED_PARA;
