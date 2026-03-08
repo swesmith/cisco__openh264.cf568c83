@@ -449,7 +449,7 @@ void VAACalcSadSsdBgd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32
       l_sd = l_mad = l_sad =  l_sqdiff =  l_sum =  l_sqsum = 0;
       tmp_cur_row = tmp_cur + pic_stride_x8 + 8;
       tmp_ref_row = tmp_ref + pic_stride_x8 + 8;
-      for (k = 0; k < 8; k ++) {
+      
         for (l = 0; l < 8; l ++) {
           int32_t diff = tmp_cur_row[l] - tmp_ref_row[l];
           int32_t abs_diff = WELS_ABS (diff);
@@ -465,7 +465,7 @@ void VAACalcSadSsdBgd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32
         }
         tmp_cur_row += iPicStride;
         tmp_ref_row += iPicStride;
-      }
+      
       *pFrameSad += l_sad;
       pSad8x8[ (mb_index << 2) + 3] = l_sad;
       pSum16x16[mb_index] += l_sum;
