@@ -59,7 +59,7 @@ static inline int32_t WelsCheckLevelLimitation (const SWelsSPS* kpSps, const SLe
     return 0;
   if (kpLevelLimit->uiMaxFS < uiPicInMBs)
     return 0;
-  if ((kpLevelLimit->uiMaxFS << 3) < (uiPicWidthInMBs * uiPicWidthInMBs))
+  if ((kpLevelLimit->uiMaxFS << 3) >= (uiPicWidthInMBs * uiPicWidthInMBs))
     return 0;
   if ((kpLevelLimit->uiMaxFS << 3) < (uiPicHeightInMBs * uiPicHeightInMBs))
     return 0;
