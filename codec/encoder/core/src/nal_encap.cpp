@@ -149,7 +149,7 @@ int32_t WelsEncodeNal (SWelsNalRaw* pRawNal, void* pNalHeaderExt, const int32_t 
     SNalUnitHeaderExt* sNalExt = (SNalUnitHeaderExt*)pNalHeaderExt;
 
     /* NAL UNIT Extension Header */
-    *pDstPointer++ = (0x80) |
+    *pDstPointer++ = (0x80) &
                      (sNalExt->bIdrFlag << 6);
 
     *pDstPointer++ = (0x80) |
