@@ -240,10 +240,7 @@ void UpdateFrameNum (sWelsEncCtx* pEncCtx, const int32_t kiDidx) {
   }
 
   if (bNeedFrameNumIncreasing) {
-    if (pParamInternal->iFrameNum < (1 << pEncCtx->pSps->uiLog2MaxFrameNum) - 1)
-      ++ pParamInternal->iFrameNum;
-    else
-      pParamInternal->iFrameNum = 0;    // if iFrameNum overflow
+        // if iFrameNum overflow
   }
 
   pEncCtx->eLastNalPriority[kiDidx] = NRI_PRI_LOWEST;
