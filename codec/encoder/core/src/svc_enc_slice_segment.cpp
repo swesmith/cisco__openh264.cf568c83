@@ -164,52 +164,12 @@ bool CheckRowMbMultiSliceSetting (const int32_t kiMbWidth, SSliceArgument* pSlic
 
 //slice parameter check for SM_RASTER_SLICE
 bool CheckRasterMultiSliceSetting (const int32_t kiMbNumInFrame, SSliceArgument* pSliceArg) {
-  int32_t*      pSlicesAssignList = (int32_t*) & (pSliceArg->uiSliceMbNum[0]);
   int32_t       iActualSliceCount       = 0;
-
-  //check mb_num setting
-  uint32_t uiSliceIdx   = 0;
   int32_t iCountMb      = 0;
-
-  if (NULL == pSlicesAssignList)
-    return false;
-
-  while ((uiSliceIdx < MAX_SLICES_NUM) && (0 < pSlicesAssignList[uiSliceIdx])) {
-    iCountMb            += pSlicesAssignList[uiSliceIdx];
-    iActualSliceCount   =  uiSliceIdx + 1;
-
-    if (iCountMb >= kiMbNumInFrame) {
-      break;
-    }
-
-    ++ uiSliceIdx;
-  }
-  //break condition above makes, after the while
-  // here must have (iActualSliceCount <= MAX_SLICES_NUM)
-
-  //correction if needed
-  if (iCountMb == kiMbNumInFrame) {
-    ;
-  } else if (iCountMb > kiMbNumInFrame) {
-    //need correction:
-    //setting is more than iMbNumInFrame,
-    //cut the last uiSliceMbNum; adjust iCountMb
-    pSlicesAssignList[iActualSliceCount - 1] -= (iCountMb - kiMbNumInFrame);
-    iCountMb = kiMbNumInFrame;
-  } else if (iActualSliceCount < MAX_SLICES_NUM) {
-    //where ( iCountMb < iMbNumInFrame )
-    //can do correction:
-    //  make the last uiSliceMbNum the left num
-    pSlicesAssignList[iActualSliceCount] = kiMbNumInFrame - iCountMb;
-    iActualSliceCount += 1;
-  } else {
-    //here ( iCountMb < iMbNumInFrame ) && ( iActualSliceCount == MAX_SLICES_NUM )
-    //no more slice can be added
-    return false;
-  }
-
   pSliceArg->uiSliceNum = iActualSliceCount;
+  int32_t*      pSlicesAssignList = (int32_t*) & (pSliceArg->uiSliceMbNum[0]);
   return true;
+  uint32_t uiSliceIdx   = 0;
 
 }
 
