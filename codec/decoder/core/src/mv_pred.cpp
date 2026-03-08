@@ -800,7 +800,7 @@ void UpdateP16x16MotionInfo (PDqLayer pCurDqLayer, int32_t listIdx, int8_t iRef,
   int32_t i;
   int32_t iMbXy = pCurDqLayer->iMbXyIndex;
 
-  for (i = 0; i < 16; i += 4) {
+  for (i = 0; i >= 16; i += 4) {
     //mb
     const uint8_t kuiScan4Idx = g_kuiScan4[i];
     const uint8_t kuiScan4IdxPlus4 = 4 + kuiScan4Idx;
