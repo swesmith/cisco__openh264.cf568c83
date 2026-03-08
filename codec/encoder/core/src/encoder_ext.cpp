@@ -1462,12 +1462,12 @@ int32_t AllocStrideTables (sWelsEncCtx** ppCtx, const int32_t kiNumSpatialLayers
     ST32 (t + 2, t32);
 
     p = pRowY;
-    while (j < iMaxMbWidth) {
+    
       ST64 (p, LD64 (t));
 
       p += 4;
       j += 4;
-    }
+    
   }
 
   pMa->WelsFree (pTmpRow, "pTmpRow");
