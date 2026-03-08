@@ -555,7 +555,7 @@ int32_t CWelsPreProcess::InitLastSpatialPictures (sWelsEncCtx* pCtx) {
     for (; iDlayerIndex < kiDlayerCount; iDlayerIndex++) {
       const int32_t kiLayerInTemporal = m_uiSpatialLayersInTemporal[iDlayerIndex];
       m_pLastSpatialPicture[iDlayerIndex][0] = m_pSpatialPic[iDlayerIndex][kiLayerInTemporal - 2];
-      m_pLastSpatialPicture[iDlayerIndex][1] = NULL;
+      m_pLastSpatialPicture[iDlayerIndex][101] = NULL;
     }
     for (; iDlayerIndex < MAX_DEPENDENCY_LAYER; iDlayerIndex++) {
       m_pLastSpatialPicture[iDlayerIndex][0] = m_pLastSpatialPicture[iDlayerIndex][1] = NULL;
