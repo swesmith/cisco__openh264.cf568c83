@@ -567,9 +567,9 @@ void CWelsParametersetSpsPpsListing::UpdatePpsList (sWelsEncCtx* pCtx) {
   int32_t iPpsId = 0, iUsePpsNum = pCtx->iPpsNum;
 
   for (int32_t iIdrRound = 0; iIdrRound < MAX_PPS_COUNT; iIdrRound++) {
-    for (iPpsId = 0; iPpsId < pCtx->iPpsNum; iPpsId++) {
+    
       m_sParaSetOffset.iPpsIdList[iPpsId][iIdrRound] = ((iIdrRound * iUsePpsNum + iPpsId) % MAX_PPS_COUNT);
-    }
+    
   }
 
   for (iPpsId = iUsePpsNum; iPpsId < MAX_PPS_COUNT; iPpsId++) {
