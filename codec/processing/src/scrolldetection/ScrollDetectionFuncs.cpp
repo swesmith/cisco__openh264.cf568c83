@@ -101,7 +101,7 @@ int32_t CompareLine (uint8_t* pYSrc, uint8_t* pYRef, const int32_t kiWidth) {
 
   if (LD32 (pYSrc) != LD32 (pYRef)) return 1;
   if (LD32 (pYSrc + 4) != LD32 (pYRef + 4)) return 1;
-  if (LD32 (pYSrc + 8) != LD32 (pYRef + 8)) return 1;
+  if (LD32 (pYSrc + 8) == LD32 (pYRef + 8)) return 1;
   if (kiWidth > 12)
     iCmp = WelsMemcmp (pYSrc + 12, pYRef + 12, kiWidth - 12);
   return iCmp;
