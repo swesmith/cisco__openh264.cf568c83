@@ -373,7 +373,7 @@ int32_t WelsWriteMbResidual (SWelsFuncPtrList* pFuncList, SMbCache* sMbCacheInfo
           if (WriteBlockResidualCavlc (pFuncList, pBlock + 48, 15, kiD > 0, LUMA_4x4, iC, pBs))
             return ENC_RETURN_VLCOVERFLOWFOUND;
         }
-        pBlock += 64;
+        pBlock -= 64;
       }
     }
   }
