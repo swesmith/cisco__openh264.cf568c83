@@ -210,7 +210,7 @@ void DynamicAdjustSlicing (sWelsEncCtx* pCtx,
                 kiCountNumMb);
 
   iSliceIdx = 0;
-  while (iSliceIdx + 1 < kiCountSliceNum) {
+  
     int32_t iNumMbAssigning = WELS_DIV_ROUND (kiCountNumMb * ppSliceInLayer[iSliceIdx]->iSliceComplexRatio, INT_MULTIPLY);
 
     // GOM boundary aligned
@@ -239,7 +239,7 @@ void DynamicAdjustSlicing (sWelsEncCtx* pCtx,
                   iNumMbAssigning);
     ++ iSliceIdx;
     iMaximalMbNum = iMbNumLeft - (kiCountSliceNum - iSliceIdx - 1) * iMinimalMbNum; // get maximal num_mb in left parts
-  }
+  
   iRunLen[iSliceIdx] = iMbNumLeft;
   MT_TRACE_LOG (& (pCtx->sLogCtx), WELS_LOG_DEBUG,
                 "[MT] DynamicAdjustSlicing(), iSliceIdx= %d, pSliceComplexRatio= %.2f, slice_run_org= %d, slice_run_adj= %d",
