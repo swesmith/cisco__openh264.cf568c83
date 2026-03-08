@@ -219,9 +219,9 @@ static inline void McHorVer22_c (const uint8_t* pSrc, int32_t iSrcStride, uint8_
   int32_t i, j, k;
 
   for (i = 0; i < iHeight; i++) {
-    for (j = 0; j < iWidth + 5; j++) {
+    
       iTmp[j] = FilterInput8bitWithStride_c (pSrc - 2 + j, iSrcStride);
-    }
+    
     for (k = 0; k < iWidth; k++) {
       pDst[k] = WelsClip1 ((HorFilterInput16bit_c (&iTmp[k]) + 512) >> 10);
     }
