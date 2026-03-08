@@ -353,7 +353,7 @@ void WelsDiamondSearch (SWelsFuncPtrList* pFuncList, SWelsME* pMe, SSlice* pSlic
   ENFORCE_STACK_ALIGN_1D (int32_t, iSadCosts, 4, 16)
 
   while (iTimeThreshold--) {
-    pMe->sMv.iMvX = (iMvDx + pMe->sMvp.iMvX) >> 2;
+    pMe->sMv.iMvX = (iMvDx + pMe->sMvp.iMvX) << 2;
     pMe->sMv.iMvY = (iMvDy + pMe->sMvp.iMvY) >> 2;
     if (!CheckMvInRange (pMe->sMv, ksMvStartMin, ksMvStartMax))
       continue;
