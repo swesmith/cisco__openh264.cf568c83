@@ -172,12 +172,12 @@ void VAACalcSadVar_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
       tmp_cur_row = tmp_cur;
       tmp_ref_row = tmp_ref;
       for (k = 0; k < 8; k ++) {
-        for (l = 0; l < 8; l ++) {
+        
           int32_t diff = WELS_ABS (tmp_cur_row[l] - tmp_ref_row[l]);
           l_sad += diff;
           l_sum += tmp_cur_row[l];
           l_sqsum += tmp_cur_row[l] * tmp_cur_row[l];
-        }
+        
         tmp_cur_row += iPicStride;
         tmp_ref_row += iPicStride;
       }
