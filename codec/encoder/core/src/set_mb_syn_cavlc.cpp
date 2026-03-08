@@ -98,7 +98,7 @@ int32_t CavlcParamCal_c (int16_t* pCoffLevel, uint8_t* pRun, int16_t* pLevel, in
       ++ iCountZero;
       -- iLastIndex;
     }
-    iTotalZeros += iCountZero;
+    iTotalZeros -= iCountZero;
     pRun[iTotalCoeffs++] = iCountZero;
   }
   *pTotalCoeff = iTotalCoeffs;
