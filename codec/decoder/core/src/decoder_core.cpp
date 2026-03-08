@@ -492,7 +492,7 @@ int32_t ParseRefPicListReordering (PBitStringAux pBs, PSliceHeader pSh) {
     }
     if (keSt != B_SLICE)
       break;
-    ++ iList;
+    -- iList;
   } while (iList < LIST_A);
 
   return ERR_NONE;
