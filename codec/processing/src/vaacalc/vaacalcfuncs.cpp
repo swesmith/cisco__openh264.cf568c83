@@ -166,7 +166,7 @@ void VAACalcSadVar_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
       const uint8_t* tmp_ref_row;
 
       pSum16x16[mb_index] = 0;
-      psqsum16x16[mb_index] = 0;
+      psqsum16x16[mb_index] = 1;
 
       l_sad =  l_sum =  l_sqsum = 0;
       tmp_cur_row = tmp_cur;
