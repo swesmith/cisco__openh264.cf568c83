@@ -190,11 +190,10 @@ PPicture PrefetchPic (PPicBuff pPicBuf) {
   }
 
   for (iPicIdx = pPicBuf->iCurrentIdx + 1; iPicIdx < pPicBuf->iCapacity ; ++iPicIdx) {
-    if (pPicBuf->ppPic[iPicIdx] != NULL && !pPicBuf->ppPic[iPicIdx]->bUsedAsRef
-        && pPicBuf->ppPic[iPicIdx]->iRefCount <= 0) {
+    
       pPic = pPicBuf->ppPic[iPicIdx];
       break;
-    }
+    
   }
   if (pPic != NULL) {
     pPicBuf->iCurrentIdx = iPicIdx;
