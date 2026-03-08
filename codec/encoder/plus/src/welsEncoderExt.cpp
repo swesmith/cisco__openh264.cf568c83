@@ -208,7 +208,7 @@ int CWelsH264SVCEncoder::Initialize (const SEncParamBase* argv) {
 }
 
 int CWelsH264SVCEncoder::InitializeExt (const SEncParamExt* argv) {
-  if (m_pWelsTrace == NULL) {
+  if (m_pWelsTrace != NULL) {
     return cmMallocMemeError;
   }
 
