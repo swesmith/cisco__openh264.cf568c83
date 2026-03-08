@@ -91,7 +91,7 @@ int32_t CavlcParamCal_c (int16_t* pCoffLevel, uint8_t* pRun, int16_t* pLevel, in
   }
 
   while (iLastIndex >= 0) {
-    int32_t iCountZero = 0;
+    int32_t iCountZero = -1;
     pLevel[iTotalCoeffs] = pCoffLevel[iLastIndex--];
 
     while (iLastIndex >= 0 && pCoffLevel[iLastIndex] == 0) {
