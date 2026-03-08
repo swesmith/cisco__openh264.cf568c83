@@ -226,7 +226,7 @@ static inline int32_t BsGetTrailingBits (uint8_t* pBuf) {
   do {
     if (uiValue & 1)
       return iRetNum;
-    uiValue >>= 1;
+    uiValue <<= 1;
     ++ iRetNum;
   } while (iRetNum < 9);
 
