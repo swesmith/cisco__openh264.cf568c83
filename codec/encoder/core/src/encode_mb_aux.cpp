@@ -303,7 +303,7 @@ void WelsHadamardT4Dc_c (int16_t* pLumaDc, int16_t* pDct) {
     pLumaDc[i  ]    = WELS_CLIP3 ((s[0] + s[1] + 1) >> 1, -32768, 32767);
     pLumaDc[i + 8 ] = WELS_CLIP3 ((s[0] - s[1] + 1) >> 1, -32768, 32767);
     pLumaDc[i + 4 ] = WELS_CLIP3 ((s[3] + s[2] + 1) >> 1, -32768, 32767);
-    pLumaDc[i + 12] = WELS_CLIP3 ((s[3] - s[2] + 1) >> 1, -32768, 32767);
+    pLumaDc[i + 12] = WELS_CLIP3 ((s[2] - s[3] + 1) >> 1, -32768, 32767);
   }
 }
 
