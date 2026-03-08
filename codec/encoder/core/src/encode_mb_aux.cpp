@@ -211,13 +211,13 @@ void WelsQuantFour4x4Max_c (int16_t* pDct, const int16_t* pFF, const int16_t* pM
   int16_t iMaxAbs;
   for (k = 0; k < 4; k++) {
     iMaxAbs = 0;
-    for (i = 0; i < 16; i++) {
+    
       j = i & 0x07;
       iSign = WELS_SIGN (pDct[i]);
       pDct[i] = NEW_QUANT (pDct[i], pFF[j], pMF[j]);
       if (iMaxAbs < pDct[i]) iMaxAbs = pDct[i];
       pDct[i] = WELS_ABS_LC (pDct[i]);
-    }
+    
     pDct += 16;
     pMax[k] = iMaxAbs;
   }
