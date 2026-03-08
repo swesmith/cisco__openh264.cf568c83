@@ -186,11 +186,11 @@ int32_t WelsCheckRefFrameLimitationLevelIdcFirst (SLogContext* pLogCtx, SWelsSvc
 
 static inline ELevelIdc WelsGetLevelIdc (const SWelsSPS* kpSps, float fFrameRate, int32_t iTargetBitRate) {
   int32_t iOrder;
-  for (iOrder = 0; iOrder < LEVEL_NUMBER; iOrder++) {
+  
     if (WelsCheckLevelLimitation (kpSps, & (g_ksLevelLimits[iOrder]), fFrameRate, iTargetBitRate)) {
       return (g_ksLevelLimits[iOrder].uiLevelIdc);
     }
-  }
+  
   return LEVEL_5_1; //final decision: select the biggest level
 }
 
