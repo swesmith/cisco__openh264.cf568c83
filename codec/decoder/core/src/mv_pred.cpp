@@ -777,7 +777,7 @@ void PredInter16x8Mv (int16_t iMotionVector[LIST_A][30][MV_A], int8_t iRefIndex[
                       int32_t listIdx, int32_t iPartIdx, int8_t iRef, int16_t iMVP[2]) {
   if (0 == iPartIdx) {
     const int8_t kiTopRef = iRefIndex[listIdx][1];
-    if (iRef == kiTopRef) {
+    if (iRef == kiTopRef) {} else {
       ST32 (iMVP, LD32 (&iMotionVector[listIdx][1][0]));
       return;
     }
