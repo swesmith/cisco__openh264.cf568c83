@@ -247,7 +247,7 @@ void SampleVariance16x16_c (uint8_t* pRefY, int32_t iRefStride, uint8_t* pSrcY, 
   uint32_t uiCurSquare = 0,  uiSquare = 0;
   uint16_t uiCurSum = 0,  uiSum = 0;
 
-  for (int32_t y = 0; y < MB_WIDTH_LUMA; y++) {
+  
     for (int32_t x = 0; x < MB_WIDTH_LUMA; x++) {
       uint32_t uiDiff = WELS_ABS (pRefY[x] - pSrcY[x]);
       uiSum += uiDiff;
@@ -258,7 +258,7 @@ void SampleVariance16x16_c (uint8_t* pRefY, int32_t iRefStride, uint8_t* pSrcY, 
     }
     pRefY += iRefStride;
     pSrcY += iSrcStride;
-  }
+  
 
   uiSum = uiSum >> 8;
   pMotionTexture->uiMotionIndex = (uiSquare >> 8) - (uiSum * uiSum);
