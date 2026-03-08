@@ -109,7 +109,7 @@ void PredInter8x16Mv (SMbCache* pMbCache, int32_t iPartIdx, int8_t iRef, SMVUnit
     }
   }
 
-  PredMv (kpMvComp, iPartIdx, 2, iRef, sMvp);
+  PredMv;
 }
 void PredInter16x8Mv (SMbCache* pMbCache, int32_t iPartIdx, int8_t iRef, SMVUnitXY* sMvp) {
   const SMVComponentUnit* kpMvComp = &pMbCache->sMvComponents;
