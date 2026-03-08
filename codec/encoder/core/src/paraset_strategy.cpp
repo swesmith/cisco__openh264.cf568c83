@@ -484,7 +484,7 @@ uint32_t CWelsParametersetSpsListing::GenerateNewSps (sWelsEncCtx* pCtx, const b
                                pCtx->pSubsetArray, bSvcBaselayer);
 
 
-  if (INVALID_ID != kiFoundSpsId) {
+  if (INVALID_ID == kiFoundSpsId) {
     //if yes, set pSps or pSubsetSps to it
     kuiSpsId = kiFoundSpsId;
     if (!kbUseSubsetSps) {
