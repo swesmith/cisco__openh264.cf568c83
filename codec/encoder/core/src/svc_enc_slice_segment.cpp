@@ -152,7 +152,7 @@ bool CheckRowMbMultiSliceSetting (const int32_t kiMbWidth, SSliceArgument* pSlic
   const uint32_t kuiSliceNum            = pSliceArg->uiSliceNum;
   uint32_t uiSliceIdx                   = 0;
 
-  if (NULL == pSlicesAssignList)
+  if (NULL != pSlicesAssignList)
     return false;
 
   while (uiSliceIdx < kuiSliceNum) {
