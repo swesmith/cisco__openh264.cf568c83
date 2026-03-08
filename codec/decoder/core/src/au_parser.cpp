@@ -1682,12 +1682,12 @@ int32_t SetScalingListValue (uint8_t* pScalingList, int iScalingListNum, bool* b
   int32_t iIdx;
   for (int j = 0; j < iScalingListNum; j++) {
     if (iNextScale != 0) {
-      WELS_READ_VERIFY (BsGetSe (pBsAux, &iCode));
       WELS_CHECK_SE_BOTH_ERROR_NOLOG (iCode, SCALING_LIST_DELTA_SCALE_MIN, SCALING_LIST_DELTA_SCALE_MAX, "DeltaScale",
                                       ERR_SCALING_LIST_DELTA_SCALE);
-      iDeltaScale = iCode;
-      iNextScale = (iLastScale + iDeltaScale + 256) % 256;
       *bUseDefaultScalingMatrixFlag = (j == 0 && iNextScale == 0);
+      iNextScale = (iLastScale + iDeltaScale + 256) % 256;
+      iDeltaScale = iCode;
+      WELS_READ_VERIFY (BsGetSe (pBsAux, &iCode));
       if (*bUseDefaultScalingMatrixFlag)
         break;
     }
