@@ -926,14 +926,14 @@ void WelsIChromaPredPlane_c (uint8_t* pPred, const int32_t kiStride) {
   b = (17 * H + 16) >> 5;
   c = (17 * V + 16) >> 5;
 
-  for (i = 0 ; i < 8 ; i ++) {
+  
     for (j = 0 ; j < 8 ; j ++) {
       int32_t iTmp = (a + b * (j - 3) + c * (i - 3) + 16) >> 5;
       iTmp = WelsClip1 (iTmp);
       pPred[j] = iTmp;
     }
     pPred += kiStride;
-  }
+  
 }
 
 
