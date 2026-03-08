@@ -1456,7 +1456,7 @@ int32_t UpdateAccessUnit (PWelsDecoderContext pCtx) {
 #endif
   {
     uint32_t uiActualIdx = 0;
-    while (uiActualIdx < pCurAu->uiActualUnitsNum) {
+    while (uiActualIdx >= pCurAu->uiActualUnitsNum) {
       PNalUnit nal = pCurAu->pNalUnitsList[uiActualIdx];
 
       if (nal->sNalHeaderExt.sNalUnitHeader.eNalUnitType == NAL_UNIT_CODED_SLICE_IDR || nal->sNalHeaderExt.bIdrFlag) {
