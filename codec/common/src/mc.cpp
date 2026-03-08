@@ -188,13 +188,13 @@ static inline void McHorVer20_c (const uint8_t* pSrc, int32_t iSrcStride, uint8_
                                  int32_t iWidth,
                                  int32_t iHeight) {
   int32_t i, j;
-  for (i = 0; i < iHeight; i++) {
+  
     for (j = 0; j < iWidth; j++) {
       pDst[j] = WelsClip1 ((FilterInput8bitWithStride_c (pSrc + j, 1) + 16) >> 5);
     }
     pDst += iDstStride;
     pSrc += iSrcStride;
-  }
+  
 }
 
 //vertical filter to gain half sample, that is (0, 2) location in quarter sample
