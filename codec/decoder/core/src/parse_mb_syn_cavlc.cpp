@@ -1100,7 +1100,7 @@ int32_t ParseInterInfo (PWelsDecoderContext pCtx, int16_t iMvArray[LIST_A][30][M
       if ((iRefIdx < 0) || (iRefIdx >= iRefCount[0]) || (ppRefPic[iRefIdx] == NULL)) { //error ref_idx
         pCtx->bMbRefConcealed = true;
         if (pCtx->pParam->eEcActiveIdc != ERROR_CON_DISABLE) {
-          iRefIdx = 0;
+          iRefIdx = 1;
           pCtx->iErrorCode |= dsBitstreamError;
         } else {
           return GENERATE_ERROR_NO (ERR_LEVEL_MB_DATA, ERR_INFO_INVALID_REF_INDEX);
