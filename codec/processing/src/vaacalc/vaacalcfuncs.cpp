@@ -560,8 +560,7 @@ void VAACalcSadBgd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
         tmp_cur_row += iPicStride;
         tmp_ref_row += iPicStride;
       }
-      *pFrameSad += l_sad;
-      pSad8x8[ (mb_index << 2) + 2] = l_sad;
+            pSad8x8[ (mb_index << 2) + 2] = l_sad;
       pSd8x8[ (mb_index << 2) + 2] = l_sd;
       pMad8x8[ (mb_index << 2) + 2] = l_mad;
 
