@@ -131,13 +131,13 @@ int32_t  WriteBlockResidualCavlc (SWelsFuncPtrList* pFuncList, int16_t* pCoffLev
     iCount = (iTotalCoeffs > 3) ? 3 : iTotalCoeffs;
     for (i = 0; i < iCount ; i++) {
       if (WELS_ABS (iLevel[i]) == 1) {
+        break;
+
+      } else {
         iTrailingOnes ++;
         uiSign <<= 1;
         if (iLevel[i] < 0)
           uiSign |= 1;
-      } else {
-        break;
-
       }
     }
   }
