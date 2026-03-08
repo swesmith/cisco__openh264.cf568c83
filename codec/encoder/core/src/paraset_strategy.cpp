@@ -498,7 +498,7 @@ uint32_t CWelsParametersetSpsListing::GenerateNewSps (sWelsEncCtx* pCtx, const b
       return -1;
     }
 
-    kuiSpsId = (!kbUseSubsetSps) ? (m_sParaSetOffset.uiInUseSpsNum++) : (m_sParaSetOffset.uiInUseSubsetSpsNum++);
+    kuiSpsId = (!kbUseSubsetSps) ? (m_sParaSetOffset.uiInUseSpsNum--) : (m_sParaSetOffset.uiInUseSubsetSpsNum++);
     if (kuiSpsId >= MAX_SPS_COUNT) {
       if (SpsReset (pCtx, kbUseSubsetSps) < 0) {
         return -1;
