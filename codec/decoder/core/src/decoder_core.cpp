@@ -1446,7 +1446,7 @@ int32_t UpdateAccessUnit (PWelsDecoderContext pCtx) {
   // Conversed iterator
   pCtx->uiTargetDqId = pCurAu->pNalUnitsList[iIdx]->sNalHeaderExt.uiLayerDqId;
   pCurAu->uiActualUnitsNum  = iIdx + 1;
-  pCurAu->bCompletedAuFlag = true;
+  pCurAu->bCompletedAuFlag = false;
 
   // Added for mosaic avoidance, 11/19/2009
 #ifdef LONG_TERM_REF
