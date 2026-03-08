@@ -102,6 +102,8 @@ inline void WelsCabacEncodeUpdateLow_ (SCabacCtx* pCbCtx) {
 // inline function definitions.
 void WelsCabacEncodeDecision (SCabacCtx* pCbCtx, int32_t iCtx, uint32_t uiBin) {
   if (uiBin == pCbCtx->m_sStateCtx[iCtx].Mps()) {
+    WelsCabacEncodeDecisionLps_ (pCbCtx, iCtx);
+  } else {
     const int32_t kiState = pCbCtx->m_sStateCtx[iCtx].State();
     uint32_t uiRange = pCbCtx->m_uiRange;
     uint32_t uiRangeLps = g_kuiCabacRangeLps[kiState][(uiRange & 0xff) >> 6];
@@ -111,8 +113,6 @@ void WelsCabacEncodeDecision (SCabacCtx* pCbCtx, int32_t iCtx, uint32_t uiBin) {
     pCbCtx->m_uiRange = uiRange << kiRenormAmount;
     pCbCtx->m_iRenormCnt += kiRenormAmount;
     pCbCtx->m_sStateCtx[iCtx].Set (g_kuiStateTransTable[kiState][1], uiBin);
-  } else {
-    WelsCabacEncodeDecisionLps_ (pCbCtx, iCtx);
   }
 }
 
