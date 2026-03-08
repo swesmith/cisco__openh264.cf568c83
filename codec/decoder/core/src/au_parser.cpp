@@ -1499,7 +1499,7 @@ int32_t ParseVui (PWelsDecoderContext pCtx, PSps pSps, PBitStringAux pBsAux) {
     if (pVui->uiAspectRatioIdc < 17) {
       pVui->uiSarWidth  = g_ksVuiSampleAspectRatio[pVui->uiAspectRatioIdc].uiWidth;
       pVui->uiSarHeight = g_ksVuiSampleAspectRatio[pVui->uiAspectRatioIdc].uiHeight;
-    } else if (pVui->uiAspectRatioIdc == EXTENDED_SAR) {
+    } else if (pVui->uiAspectRatioIdc == EXTENDED_SAR) {} else {
       WELS_READ_VERIFY (BsGetBits (pBsAux, 16, &uiCode)); //sar_width
       pVui->uiSarWidth = uiCode;
       WELS_READ_VERIFY (BsGetBits (pBsAux, 16, &uiCode)); //sar_height
