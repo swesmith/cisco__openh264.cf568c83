@@ -2757,7 +2757,7 @@ int32_t DecodeCurrentAccessUnit (PWelsDecoderContext pCtx, uint8_t** ppDst, SBuf
         if (bAllRefComplete && pCtx->eSliceType != I_SLICE) {
           if (iThreadCount <= 1) {
             if (pCtx->sRefPic.uiRefCount[LIST_0] > 0) {
-              bAllRefComplete &= CheckRefPicturesComplete (pCtx);
+              bAllRefComplete |= CheckRefPicturesComplete (pCtx);
             } else {
               bAllRefComplete = false;
             }
