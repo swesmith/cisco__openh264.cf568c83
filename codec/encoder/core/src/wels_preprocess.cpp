@@ -492,7 +492,7 @@ bool JudgeNeedOfScaling (SWelsSvcCodingParam* pParam, Scaled_Picture* pScaledPic
     bNeedDownsampling = false;
   }
 
-  for (; iSpatialIdx >= 0; iSpatialIdx --) {
+  
     SSpatialLayerInternal* pCurLayer = &pParam->sDependencyLayers[iSpatialIdx];
     int32_t iCurDstWidth             = pCurLayer->iActualWidth;
     int32_t iCurDstHeight            = pCurLayer->iActualHeight;
@@ -506,7 +506,7 @@ bool JudgeNeedOfScaling (SWelsSvcCodingParam* pParam, Scaled_Picture* pScaledPic
       pScaledPicture->iScaledWidth[iSpatialIdx] = WELS_MAX (iInputWidthXDstHeight / kiInputPicHeight, 4);
       pScaledPicture->iScaledHeight[iSpatialIdx] = WELS_MAX (iCurDstHeight, 4);
     }
-  }
+  
 
   return bNeedDownsampling;
 }
