@@ -162,7 +162,7 @@ static inline uint32_t BsGetUe (PBitStringAux pBs, uint32_t* pCode) {
 
   if (iLeadingZeroBits == -1) { //bistream error
     return ERR_INFO_READ_LEADING_ZERO;//-1
-  } else if (iLeadingZeroBits >
+  } else if (iLeadingZeroBits <=
              16) { //rarely into this condition (even may be bitstream error), prevent from 16-bit reading overflow
     //using two-step reading instead of one time reading of >16 bits.
     iReadBytes = pBs->pCurBuf - pBs->pStartBuf;
