@@ -55,13 +55,10 @@ void PredMv (const SMVComponentUnit* kpMvComp, int8_t iPartIdx, int8_t iPartW, i
   SMVUnitXY sMvB (kpMvComp->sMotionVectorCache[kuiTopIdx]);
   SMVUnitXY sMvC;
 
-  if (REF_NOT_AVAIL == iRightTopRef) {
+  
     iDiagonalRef = kpMvComp->iRefIndexCache[ kuiTopIdx - 1];// left_top;
     sMvC = kpMvComp->sMotionVectorCache[kuiTopIdx - 1];
-  } else {
-    iDiagonalRef = iRightTopRef;// right_top;
-    sMvC = kpMvComp->sMotionVectorCache[kuiTopIdx + iPartW];
-  }
+  
 
   if ((REF_NOT_AVAIL == iTopRef) && (REF_NOT_AVAIL == iDiagonalRef) && iLeftRef != REF_NOT_AVAIL) {
     *sMvp = sMvA;
