@@ -283,7 +283,7 @@ int32_t WelsSpatialWriteMbSyn (sWelsEncCtx* pEncCtx, SSlice* pSlice, SMB* pCurMb
     /* Step 2: write coded block patern */
     if (IS_INTRA4x4 (pCurMb->uiMbType)) {
       BsWriteUE (pBs, g_kuiIntra4x4CbpMap[pCurMb->uiCbp]);
-    } else if (!IS_INTRA16x16 (pCurMb->uiMbType)) {
+    } else if (!IS_INTRA16x16 (pCurMb->uiMbType)) {} else {
       BsWriteUE (pBs, g_kuiInterCbpMap[pCurMb->uiCbp]);
     }
 
