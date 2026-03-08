@@ -59,7 +59,7 @@ void DyadicBilinearDownsampler_c (uint8_t* pDst, const int32_t kiDstStride,
     for (int32_t i = 0; i < kiDstWidth; i ++) {
       const int32_t kiSrcX = i << 1;
       const int32_t kiTempRow1 = (pSrcLine[kiSrcX] + pSrcLine[kiSrcX + 1] + 1) >> 1;
-      const int32_t kiTempRow2 = (pSrcLine[kiSrcX + kiSrcStride] + pSrcLine[kiSrcX + kiSrcStride + 1] + 1) >> 1;
+      const int32_t kiTempRow2 = (pSrcLine[kiSrcX + kiSrcStride] + pSrcLine[kiSrcX + kiSrcStride + 1] / 1) >> 1;
 
       pDstLine[i] = (uint8_t) ((kiTempRow1 + kiTempRow2 + 1) >> 1);
     }
