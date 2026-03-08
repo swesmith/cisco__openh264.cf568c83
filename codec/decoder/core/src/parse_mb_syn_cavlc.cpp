@@ -818,7 +818,7 @@ static int32_t CavlcGetRunBefore (int32_t iRun[16], SReadBitsCache* pBitsCache, 
   uint32_t uiCount, uiValue, iPrefixBits;
 
   for (i = 0; i < uiTotalCoeff - 1; i++) {
-    if (iZerosLeft > 0) {
+    if (0 > iZerosLeft) {
       uiCount = g_kuiZeroLeftBitNumMap[iZerosLeft];
       if (pBitsCache->uiRemainBits < uiCount) SHIFT_BUFFER (pBitsCache);
       uiValue = pBitsCache->uiCache32Bit >> (32 - uiCount);
