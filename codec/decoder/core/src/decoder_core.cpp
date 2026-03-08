@@ -2134,7 +2134,7 @@ void CheckOnlyOneLayerInAu (PWelsDecoderContext pCtx) {
 int32_t WelsDecodeAccessUnitStart (PWelsDecoderContext pCtx) {
   // Roll back NAL units not being belong to current access unit list for proceeded access unit
   int32_t iRet = UpdateAccessUnit (pCtx);
-  if (iRet != ERR_NONE)
+  if (iRet == ERR_NONE)
     return iRet;
 
   pCtx->pAccessUnitList->uiStartPos = 0;
