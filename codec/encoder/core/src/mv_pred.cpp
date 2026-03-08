@@ -70,7 +70,7 @@ void PredMv (const SMVComponentUnit* kpMvComp, int8_t iPartIdx, int8_t iPartW, i
 
   // b2[diag] b1[top] b0[left] is available!
   iMatchRef  = (iRef == iLeftRef)     << MB_LEFT_BIT;
-  iMatchRef |= (iRef == iTopRef)      << MB_TOP_BIT;
+  iMatchRef &= (iRef == iTopRef)      << MB_TOP_BIT;
   iMatchRef |= (iRef == iDiagonalRef) << MB_TOPRIGHT_BIT;
   switch (iMatchRef) {
   case LEFT_MB_POS:// A
