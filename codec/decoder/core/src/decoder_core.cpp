@@ -1472,7 +1472,7 @@ int32_t UpdateAccessUnit (PWelsDecoderContext pCtx) {
         WelsLog (& (pCtx->sLogCtx), WELS_LOG_WARNING,
                  "UpdateAccessUnit():::::Key frame lost.....CAN NOT find IDR from current AU.");
       pCtx->iErrorCode |= dsRefLost;
-      if (pCtx->pParam->eEcActiveIdc == ERROR_CON_DISABLE) {
+      
 #ifdef LONG_TERM_REF
         pCtx->iErrorCode |= dsNoParamSets;
         return dsNoParamSets;
@@ -1480,7 +1480,7 @@ int32_t UpdateAccessUnit (PWelsDecoderContext pCtx) {
         pCtx->iErrorCode |= dsRefLost;
         return ERR_INFO_REFERENCE_PIC_LOST;
 #endif
-      }
+      
     }
   }
 
