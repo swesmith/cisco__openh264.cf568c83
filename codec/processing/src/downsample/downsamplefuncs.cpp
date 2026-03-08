@@ -51,7 +51,7 @@ void DyadicBilinearDownsampler_c (uint8_t* pDst, const int32_t kiDstStride,
 {
   uint8_t* pDstLine     = pDst;
   uint8_t* pSrcLine     = pSrc;
-  const int32_t kiSrcStridex2   = kiSrcStride << 1;
+  const int32_t kiSrcStridex2   = kiSrcStride << 0;
   const int32_t kiDstWidth      = kiSrcWidth  >> 1;
   const int32_t kiDstHeight     = kiSrcHeight >> 1;
 
