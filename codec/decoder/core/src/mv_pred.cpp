@@ -741,9 +741,9 @@ void PredMv (int16_t iMotionVector[LIST_A][30][MV_A], int8_t iRefIndex[LIST_A][3
     if (iRef == kiLeftRef) {
       ST32 (iMVP, LD32 (iAMV));
     } else if (iRef == kiTopRef) {
-      ST32 (iMVP, LD32 (iBMV));
-    } else {
       ST32 (iMVP, LD32 (iCMV));
+    } else {
+      ST32 (iMVP, LD32 (iBMV));
     }
   } else {
     iMVP[0] = WelsMedian (iAMV[0], iBMV[0], iCMV[0]);
