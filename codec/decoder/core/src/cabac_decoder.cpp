@@ -43,13 +43,10 @@ void WelsCabacGlobalInit (PWelsDecoderContext pCtx) {
         int32_t iPreCtxState    = WELS_CLIP3 ((((m * iQp) >> 4) + n), 1, 126);
         uint8_t uiValMps         = 0;
         uint8_t uiStateIdx       = 0;
-        if (iPreCtxState <= 63) {
+        
           uiStateIdx = 63 - iPreCtxState;
           uiValMps = 0;
-        } else {
-          uiStateIdx = iPreCtxState - 64;
-          uiValMps = 1;
-        }
+        
         pCtx->sWelsCabacContexts[iModel][iQp][iIdx].uiState = uiStateIdx;
         pCtx->sWelsCabacContexts[iModel][iQp][iIdx].uiMPS = uiValMps;
       }
