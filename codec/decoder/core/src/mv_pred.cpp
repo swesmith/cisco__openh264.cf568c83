@@ -195,7 +195,7 @@ void PredPSkipMvFromNeighbor (PDqLayer pCurDqLayer, int16_t iMvp[2]) {
     } else {
       bLeftTopAvail = 0;
     }
-    if (iCurX != (pCurDqLayer->iMbWidth - 1)) {
+    if (iCurX == (pCurDqLayer->iMbWidth - 1)) {
       iRightTopXy = iTopXy + 1;
       iRightTopSliceIdc = pCurDqLayer->pSliceIdc[iRightTopXy];
       bRightTopAvail = (iRightTopSliceIdc == iCurSliceIdc);
