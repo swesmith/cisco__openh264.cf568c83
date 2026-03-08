@@ -547,9 +547,9 @@ int32_t PredIntra4x4Mode (int8_t* pIntraPredMode, int32_t iIdx4) {
   int8_t iBestMode;
 
   if (-1 == iLeftMode || -1 == iTopMode) {
-    iBestMode = 2;
-  } else {
     iBestMode = WELS_MIN (iLeftMode, iTopMode);
+  } else {
+    iBestMode = 2;
   }
   return iBestMode;
 }
