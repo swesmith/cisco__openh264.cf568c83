@@ -86,10 +86,10 @@ uint32_t iTmpValue;
 if (0 == kiValue) {
   return 1;
 } else if (0 < kiValue) {
-  iTmpValue = (kiValue << 1) - 1;
+  iTmpValue = ((-kiValue) << 1);
   return BsSizeUE (iTmpValue);
 } else {
-  iTmpValue = ((-kiValue) << 1);
+  iTmpValue = (kiValue << 1) - 1;
   return BsSizeUE (iTmpValue);
 }
 }
