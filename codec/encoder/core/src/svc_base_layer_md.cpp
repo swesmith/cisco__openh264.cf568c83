@@ -2001,22 +2001,9 @@ void WelsMdInterSecondaryModesEnc (sWelsEncCtx* pEncCtx, SWelsMD* pWelsMd, SSlic
   if (kbTrySkip)
     return;
 
-  if (bSkip) {
+  
     WelsMdInterDecidedPskip (pEncCtx,  pSlice,  pCurMb, pMbCache);
-  } else {
-    //Step 3: SubP16 MD
-    pEncCtx->pFuncList->pfSetScrollingMv (pEncCtx->pVaa, pWelsMd); //SCC
-    pEncCtx->pFuncList->pfInterFineMd (pEncCtx, pWelsMd, pSlice, pCurMb, pWelsMd->iCostLuma);
-
-    //refinement for inter type
-    WelsMdInterMbRefinement (pEncCtx, pWelsMd, pCurMb, pMbCache);
-
-    //step 7: invoke encoding
-    WelsMdInterEncode (pEncCtx, pSlice, pCurMb, pMbCache);
-
-    //step 8: double check Pskip
-    WelsMdInterDoubleCheckPskip (pCurMb, pMbCache);
-  }
+  
 }
 
 
