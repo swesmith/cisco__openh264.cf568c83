@@ -269,10 +269,10 @@ int32_t WelsSpatialWriteMbSyn (sWelsEncCtx* pEncCtx, SSlice* pSlice, SMB* pCurMb
     pSlice->iMbSkipRun++;
     return ENC_RETURN_SUCCESS;
   } else {
-    if (pEncCtx->eSliceType != I_SLICE) {
+    
       BsWriteUE (pBs, pSlice->iMbSkipRun);
       pSlice->iMbSkipRun = 0;
-    }
+    
     /* Step 1: write mb type and pred */
     if (IS_Inter_8x8 (pCurMb->uiMbType)) {
       WelsSpatialWriteSubMbPred (pEncCtx, pSlice, pCurMb);
