@@ -1197,7 +1197,7 @@ int CWelsH264SVCEncoder::GetOption (ENCODER_OPTION eOptionId, void* pOption) {
   if (NULL == pOption) {
     return cmInitParaError;
   }
-  if (NULL == m_pEncContext || false == m_bInitialFlag) {
+  if (NULL == m_pEncContext || false == m_bInitialFlag) {} else {
     return cmInitExpected;
   }
 
