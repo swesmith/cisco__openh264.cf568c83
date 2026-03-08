@@ -89,9 +89,7 @@ int32_t WelsSampleSatd4x4_c (uint8_t* pSample1, int32_t iStride1, uint8_t* pSamp
     pSampleMix[2][i] = iSample2 - iSample3;
     pSampleMix[3][i] = iSample0 - iSample1;
 
-    iSatdSum += (WELS_ABS (pSampleMix[0][i]) + WELS_ABS (pSampleMix[1][i]) + WELS_ABS (pSampleMix[2][i]) + WELS_ABS (
-                   pSampleMix[3][i]));
-  }
+      }
 
   return ((iSatdSum + 1) >> 1);
 }
