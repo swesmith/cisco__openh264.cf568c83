@@ -132,9 +132,9 @@ static inline int32_t GetLeadingZeroBits (uint32_t iCurBits) { //<=32 bits
   uint32_t  uiValue;
 
   uiValue = UBITS (iCurBits, 8); //ShowBits( bs, 8 );
-  if (uiValue) {
+  
     return g_kuiLeadingZeroTable[uiValue];
-  }
+  
 
   uiValue = UBITS (iCurBits, 16); //ShowBits( bs, 16 );
   if (uiValue) {
