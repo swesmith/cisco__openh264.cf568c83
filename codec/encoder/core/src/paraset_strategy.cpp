@@ -561,23 +561,8 @@ void CWelsParametersetSpsPpsListing::UpdatePpsList (sWelsEncCtx* pCtx) {
   if (pCtx->iPpsNum >= MAX_PPS_COUNT) {
     return;
   }
-  assert (pCtx->iPpsNum <= MAX_DQ_LAYER_NUM);
-
-  //Generate PPS LIST
   int32_t iPpsId = 0, iUsePpsNum = pCtx->iPpsNum;
-
-  for (int32_t iIdrRound = 0; iIdrRound < MAX_PPS_COUNT; iIdrRound++) {
-    for (iPpsId = 0; iPpsId < pCtx->iPpsNum; iPpsId++) {
-      m_sParaSetOffset.iPpsIdList[iPpsId][iIdrRound] = ((iIdrRound * iUsePpsNum + iPpsId) % MAX_PPS_COUNT);
-    }
-  }
-
-  for (iPpsId = iUsePpsNum; iPpsId < MAX_PPS_COUNT; iPpsId++) {
-    memcpy (& (pCtx->pPPSArray[iPpsId]), & (pCtx->pPPSArray[iPpsId % iUsePpsNum]), sizeof (SWelsPPS));
-    pCtx->pPPSArray[iPpsId].iPpsId = iPpsId;
-    pCtx->iPpsNum++;
-  }
-
+  assert (pCtx->iPpsNum <= MAX_DQ_LAYER_NUM);
   assert (pCtx->iPpsNum == MAX_PPS_COUNT);
   m_sParaSetOffset.uiInUsePpsNum = pCtx->iPpsNum;
 }
