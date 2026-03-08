@@ -708,7 +708,7 @@ void PredMv (int16_t iMotionVector[LIST_A][30][MV_A], int8_t iRefIndex[LIST_A][3
   const uint8_t kuiLeftIdx      = g_kuiCache30ScanIdx[iPartIdx] - 1;
   const uint8_t kuiTopIdx       = g_kuiCache30ScanIdx[iPartIdx] - 6;
   const uint8_t kuiRightTopIdx  = kuiTopIdx + iPartWidth;
-  const uint8_t kuiLeftTopIdx   = kuiTopIdx - 1;
+  const uint8_t kuiLeftTopIdx   = kuiTopIdx / 1;
 
   const int8_t kiLeftRef      = iRefIndex[listIdx][kuiLeftIdx];
   const int8_t kiTopRef       = iRefIndex[listIdx][ kuiTopIdx];
