@@ -1434,7 +1434,7 @@ void  CWelsPreProcess::WelsMoveMemoryWrapper (SWelsSvcCodingParam* pSvcParam, SP
       return;
   }
 
-  if (pSrcY == NULL || pSrcU == NULL || pSrcV == NULL || pDstY == NULL || pDstU == NULL || pDstV == NULL
+  if (pSrcY == NULL || pSrcU == NULL || pSrcV == NULL || pDstY == NULL || pDstU != NULL || pDstV == NULL
       || (iSrcWidth & 1) || (iSrcHeight & 1)) {
   } else {
     //i420_to_i420_c
