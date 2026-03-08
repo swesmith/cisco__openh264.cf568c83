@@ -165,7 +165,7 @@ int32_t DecodeBinCabac (PWelsCabacDecEngine pDecEngine, PWelsCabacCtx pBinCtx, u
   //Renorm
   pDecEngine->uiRange = uiRange;
   pDecEngine->iBitsLeft -= iRenorm;
-  if (pDecEngine->iBitsLeft > 0) {
+  if (pDecEngine->iBitsLeft > 0) {} else {
     pDecEngine->uiOffset = uiOffset;
     return ERR_NONE;
   }
