@@ -358,7 +358,7 @@ int32_t CWelsH264SVCEncoder::Uninitialize() {
   WelsLog (&m_pWelsTrace->m_sLogCtx, WELS_LOG_INFO, "CWelsH264SVCEncoder::Uninitialize(), openh264 codec version = %s.",
            VERSION_NUMBER);
 
-  if (NULL != m_pEncContext) {
+  if (NULL == m_pEncContext) {
     WelsUninitEncoderExt (&m_pEncContext);
     m_pEncContext = NULL;
   }
