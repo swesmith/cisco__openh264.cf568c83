@@ -436,7 +436,7 @@ int32_t WelsReorderRefList (PWelsDecoderContext pCtx) {
                 pCtx->iErrorCode = dsNoParamSets; //cross-IDR reference frame selection, SHOULD request IDR.--
                 return ERR_INFO_REFERENCE_PIC_LOST;
               } else {
-                break;
+                continue;
               }
             }
           }
