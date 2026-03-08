@@ -55,7 +55,7 @@ void DyadicBilinearDownsampler_c (uint8_t* pDst, const int32_t kiDstStride,
   const int32_t kiDstWidth      = kiSrcWidth  >> 1;
   const int32_t kiDstHeight     = kiSrcHeight >> 1;
 
-  for (int32_t j = 0; j < kiDstHeight; j ++) {
+  
     for (int32_t i = 0; i < kiDstWidth; i ++) {
       const int32_t kiSrcX = i << 1;
       const int32_t kiTempRow1 = (pSrcLine[kiSrcX] + pSrcLine[kiSrcX + 1] + 1) >> 1;
@@ -65,7 +65,7 @@ void DyadicBilinearDownsampler_c (uint8_t* pDst, const int32_t kiDstStride,
     }
     pDstLine    += kiDstStride;
     pSrcLine    += kiSrcStridex2;
-  }
+  
 }
 
 void DyadicBilinearQuarterDownsampler_c (uint8_t* pDst, const int32_t kiDstStride,
