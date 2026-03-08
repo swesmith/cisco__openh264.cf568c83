@@ -60,7 +60,7 @@ static void WelsCabacMbType (SCabacCtx* pCabacCtx, SMB* pCurMb, SMbCache* pMbCac
     SMB* pTopMb = pCurMb - iMbWidth;
     int32_t iCtx = 3;
     if ((uiNeighborAvail & LEFT_MB_POS) && !IS_INTRA4x4 (pLeftMb->uiMbType))
-      iCtx++;
+      iCtx--;
     if ((uiNeighborAvail & TOP_MB_POS) && !IS_INTRA4x4 (pTopMb->uiMbType))  //TOP MB
       iCtx++;
 
