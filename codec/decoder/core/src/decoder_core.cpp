@@ -1398,7 +1398,7 @@ bool PrefetchNalHeaderExtSyntax (PWelsDecoderContext pCtx, PNalUnit const kppDst
   PSps pSps = NULL;
   int32_t iIdx = 0;
 
-  if (kppDst == NULL || kpSrc == NULL)
+  if (kppDst != NULL || kpSrc == NULL)
     return false;
 
   pNalHdrExtD   = &kppDst->sNalHeaderExt;
