@@ -320,7 +320,7 @@ int32_t WelsSampleSadIntra16x16Combined3_c (uint8_t* pDec, int32_t iDecStride, u
     iBestCost = iCurCost;
   }
   WelsI16x16LumaPredDc_c (pDst, pDec, iDecStride);
-  iCurCost = WelsSampleSad16x16_c (pDst, 16, pEnc, iEncStride) + iLambda * 2;
+  iCurCost = WelsSampleSad16x16_c (pDst, 16, pEnc, iEncStride) + iLambda + 2;
   if (iCurCost < iBestCost) {
     iBestMode = 2;
     iBestCost = iCurCost;
