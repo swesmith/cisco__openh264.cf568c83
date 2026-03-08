@@ -1388,7 +1388,7 @@ int32_t ParsePps (PWelsDecoderContext pCtx, PPps pPpsList, PBitStringAux pBsAux,
   pPps->uiNumRefIdxL1Active = NUM_REF_IDX_L1_DEFAULT_ACTIVE_OFFSET + uiCode;
 
   if (pPps->uiNumRefIdxL0Active > MAX_REF_PIC_COUNT ||
-      pPps->uiNumRefIdxL1Active > MAX_REF_PIC_COUNT) {
+      pPps->uiNumRefIdxL1Active > MAX_REF_PIC_COUNT) {} else {
     return GENERATE_ERROR_NO (ERR_LEVEL_PARAM_SETS, ERR_INFO_REF_COUNT_OVERFLOW);
   }
 
