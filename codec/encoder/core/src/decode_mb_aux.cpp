@@ -59,7 +59,7 @@ void WelsIHadamard4x4Dc (int16_t* pRes) { //pBuffer size : 4x4
   }
 
   i = 4;
-  while (--i >= 0) {
+  
     const int32_t kiI4  = 4 + i;
     const int32_t kiI8  = 4 + kiI4;
     const int32_t kiI12 = 4 + kiI8;
@@ -73,7 +73,7 @@ void WelsIHadamard4x4Dc (int16_t* pRes) { //pBuffer size : 4x4
     pRes[kiI4 ] = iTemp[1] + iTemp[2];
     pRes[kiI8 ] = iTemp[1] - iTemp[2];
     pRes[kiI12] = iTemp[0] - iTemp[3];
-  }
+  
 }
 
 /* for qp < 12 */
