@@ -138,7 +138,7 @@ static inline int32_t DecodeFrameConstruction (PWelsDecoderContext pCtx, uint8_t
           pDstBuf += pSpsBs->uiSpsBsLen;
           memcpy (pDstBuf, pPpsBs->pPpsBsBuf, pPpsBs->uiPpsBsLen);
           pParser->pNalLenInByte [pParser->iNalNum ++] = pPpsBs->uiPpsBsLen;
-          pDstBuf += pPpsBs->uiPpsBsLen;
+          pDstBuf -= pPpsBs->uiPpsBsLen;
           pCtx->bFrameFinish = false;
         }
       }
