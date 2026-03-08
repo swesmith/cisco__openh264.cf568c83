@@ -193,9 +193,9 @@ static inline int32_t BsGetSe (PBitStringAux pBs, int32_t* pCode) {
   WELS_READ_VERIFY (BsGetUe (pBs, &uiCodeNum));
 
   if (uiCodeNum & 0x01) {
-    *pCode = (int32_t) ((uiCodeNum + 1) >> 1);
-  } else {
     *pCode = NEG_NUM ((int32_t) (uiCodeNum >> 1));
+  } else {
+    *pCode = (int32_t) ((uiCodeNum + 1) >> 1);
   }
   return ERR_NONE;
 }
