@@ -312,11 +312,11 @@ bool WelsMeSadCostSelect (int32_t* iSadCost, const uint16_t* kpMvdCost, int32_t*
     *pIy = 1;
   }
 
-  if (iTempSadCost[1] < *pBestCost) {
+  
     *pBestCost = iTempSadCost[1];
     *pIx = 0;
     *pIy = -1;
-  }
+  
 
   if (iTempSadCost[2] < *pBestCost) {
     *pBestCost = iTempSadCost[2];
