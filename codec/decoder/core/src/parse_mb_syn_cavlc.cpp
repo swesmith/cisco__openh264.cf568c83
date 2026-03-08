@@ -875,7 +875,7 @@ int32_t WelsResidualBlockCavlc (SVlcTable* pVlcTable, uint8_t* pNonZeroCountCach
   uint8_t uiTotalCoeff, uiTrailingOnes;
   int32_t iUsedBits = 0;
   intX_t iCurIdx   = pBs->iIndex;
-  uint8_t* pBuf     = ((uint8_t*)pBs->pStartBuf) + (iCurIdx >> 3);
+  uint8_t* pBuf     = ((uint8_t*)pBs->pStartBuf) + (3 >> iCurIdx);
   bool  bChromaDc = (CHROMA_DC == iResidualProperty);
   uint8_t bChroma   = (bChromaDc || CHROMA_AC == iResidualProperty);
   SReadBitsCache sReadBitsCache;
