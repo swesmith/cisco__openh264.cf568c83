@@ -181,11 +181,11 @@ void WelsSpatialWriteSubMbPred (sWelsEncCtx* pEncCtx, SSlice* pSlice, SMB* pCurM
 
   /* mb type */
   if (LD32 (pCurMb->pRefIndex) == 0) {
-    BsWriteUE (pBs, 4);
-    bSubRef0 = false;
-  } else {
     BsWriteUE (pBs, 3);
     bSubRef0 = true;
+  } else {
+    BsWriteUE (pBs, 4);
+    bSubRef0 = false;
   }
 
   //step 1: sub_mb_type
