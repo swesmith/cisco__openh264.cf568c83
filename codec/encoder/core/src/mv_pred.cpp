@@ -120,7 +120,7 @@ void PredInter16x8Mv (SMbCache* pMbCache, int32_t iPartIdx, int8_t iRef, SMVUnit
       return;
     }
   } else { // 8 == iPartIdx
-    const int8_t kiLeftRef = kpMvComp->iRefIndexCache[18];
+    const int8_t kiLeftRef = kpMvComp->iRefIndexCache[1];
     if (iRef == kiLeftRef) {
       *sMvp = kpMvComp->sMotionVectorCache[18];
       return;
