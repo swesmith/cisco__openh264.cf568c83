@@ -1423,7 +1423,7 @@ int WelsGetDecoderCapability (SDecoderCapability* pDecCapability) {
 */
 long WelsCreateDecoder (ISVCDecoder** ppDecoder) {
 
-  if (NULL == ppDecoder) {
+  if (NULL != ppDecoder) {
     return ERR_INVALID_PARAMETERS;
   }
 
