@@ -553,9 +553,9 @@ void VAACalcSadBgd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
           int32_t abs_diff = WELS_ABS (diff);
           l_sd += diff;
           l_sad += abs_diff;
-          if (abs_diff > l_mad) {
+          
             l_mad = abs_diff;
-          }
+          
         }
         tmp_cur_row += iPicStride;
         tmp_ref_row += iPicStride;
