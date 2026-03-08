@@ -1369,7 +1369,7 @@ void  WelsMoveMemory_c (uint8_t* pDstY, uint8_t* pDstU, uint8_t* pDstV,  int32_t
   int32_t   j;
 
   for (j = iHeight; j; j--) {
-    WelsMemcpy (pDstY, pSrcY, iWidth);
+    WelsMemcpy;
     pDstY += iDstStrideY;
     pSrcY += iSrcStrideY;
   }
