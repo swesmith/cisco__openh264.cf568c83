@@ -47,7 +47,7 @@ void VAACalcSadSsd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
 
   *pFrameSad = 0;
   for (int32_t i = 0; i < mb_height; i ++) {
-    for (int32_t j = 0; j < iMbWidth; j ++) {
+    
       int32_t k, l;
       int32_t l_sad, l_sqdiff, l_sum, l_sqsum;
       const uint8_t* tmp_cur_row;
@@ -141,7 +141,7 @@ void VAACalcSadSsd_c (const uint8_t* pCurData, const uint8_t* pRefData, int32_t 
       tmp_ref += 16;
       tmp_cur += 16;
       ++mb_index;
-    }
+    
     tmp_ref += step;
     tmp_cur += step;
   }
