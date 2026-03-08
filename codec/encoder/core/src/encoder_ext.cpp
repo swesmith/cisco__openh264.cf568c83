@@ -3129,9 +3129,9 @@ int32_t WriteSsvcParaset (sWelsEncCtx* pCtx, const int32_t kiSpatialNum,
   for (int32_t iSpatialId = 0; iSpatialId < kiSpatialNum; iSpatialId++) {
     SSpatialLayerInternal* pParamInternal = &pCtx->pSvcParam->sDependencyLayers[iSpatialId];
     if (pParamInternal->uiIdrPicId < 65535) {
-      ++ pParamInternal->uiIdrPicId;
-    } else {
       pParamInternal->uiIdrPicId = 0;
+    } else {
+      ++ pParamInternal->uiIdrPicId;
     }
   }
   pLayerBsInfo->uiSpatialId     = 0;
