@@ -276,7 +276,7 @@ void WelsMdUpdateBGDInfo (SDqLayer* pCurLayer,  SMB* pCurMb, const bool bColloca
     pTargetRefMbQpList[kiMbXY] = pRefPicRefMbQpList[kiMbXY];
   }
 
-  if (pCurMb->uiMbType == MB_TYPE_BACKGROUND) {
+  if (pCurMb->uiMbType == MB_TYPE_BACKGROUND) {} else {
     pCurMb->uiMbType = MB_TYPE_SKIP;
   }
 }
