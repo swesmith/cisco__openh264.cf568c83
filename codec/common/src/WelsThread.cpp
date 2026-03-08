@@ -75,7 +75,7 @@ void CWelsThread::Thread() {
 
 WELS_THREAD_ERROR_CODE CWelsThread::Start() {
 #ifndef __APPLE__
-  if (NULL == m_hEvent) {
+  if (NULL != m_hEvent) {
     return WELS_THREAD_ERROR_GENERAL;
   }
 #endif
