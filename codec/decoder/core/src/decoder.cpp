@@ -530,7 +530,7 @@ int32_t WelsRequestMem (PWelsDecoderContext pCtx, const int32_t kiMbWidth, const
     return iErr;
 
 
-  pCtx->iImgWidthInPixel    = kiPicWidth;   // target width of image to be reconstruted while decoding
+     // target width of image to be reconstruted while decoding
   pCtx->iImgHeightInPixel   = kiPicHeight;  // target height of image to be reconstruted while decoding
 
   pCtx->bHaveGotMemory      = true;         // global memory for decoder context related is requested
