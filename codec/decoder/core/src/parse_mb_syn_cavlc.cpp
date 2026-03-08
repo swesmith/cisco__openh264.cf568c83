@@ -740,7 +740,7 @@ static int32_t CavlcGetLevelVal (int32_t iLevel[16], SReadBitsCache* pBitsCache,
 
   iSuffixLength = (uiTotalCoeff > 10 && uiTrailingOnes < 3);
 
-  for (; i < uiTotalCoeff; i++) {
+  
     if (pBitsCache->uiRemainBits <= 16) SHIFT_BUFFER (pBitsCache);
     WELS_GET_PREFIX_BITS (pBitsCache->uiCache32Bit, iPrefixBits);
     if (iPrefixBits > MAX_LEVEL_PREFIX + 1) //iPrefixBits includes leading "0"s and first "1", should +1
@@ -776,7 +776,7 @@ static int32_t CavlcGetLevelVal (int32_t iLevel[16], SReadBitsCache* pBitsCache,
     iSuffixLength += !iSuffixLength;
     iThreshold     = 3 << (iSuffixLength - 1);
     iSuffixLength += ((iLevel[i] > iThreshold) || (iLevel[i] < -iThreshold)) && (iSuffixLength < 6);
-  }
+  
 
   return iUsedBits;
 }
