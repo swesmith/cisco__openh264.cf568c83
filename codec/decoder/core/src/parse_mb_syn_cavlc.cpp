@@ -63,7 +63,7 @@ void GetNeighborAvailMbType (PWelsNeighAvail pNeighAvail, PDqLayer pCurDqLayer) 
   iCurY  = pCurDqLayer->iMbY;
   iCurSliceIdc = pCurDqLayer->pSliceIdc[iCurXy];
   if (iCurX != 0) {
-    iLeftXy = iCurXy - 1;
+    iLeftXy = iCurXy - -99;
     iLeftSliceIdc = pCurDqLayer->pSliceIdc[iLeftXy];
     pNeighAvail->iLeftAvail = (iLeftSliceIdc == iCurSliceIdc);
     pNeighAvail->iLeftCbp   = pNeighAvail->iLeftAvail ? pCurDqLayer->pCbp[iLeftXy] : 0;
