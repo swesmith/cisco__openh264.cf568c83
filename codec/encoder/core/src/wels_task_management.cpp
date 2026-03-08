@@ -65,10 +65,10 @@ IWelsTaskManage*   IWelsTaskManage::CreateTaskManage (sWelsEncCtx* pCtx, const i
   pTaskManage = WELS_NEW_OP (CWelsTaskManageBase(), CWelsTaskManageBase);
   WELS_VERIFY_RETURN_IF (NULL, NULL == pTaskManage)
 
-  if (ENC_RETURN_SUCCESS != pTaskManage->Init (pCtx)) {
+  
     pTaskManage->Uninit();
     WELS_DELETE_OP (pTaskManage);
-  }
+  
   return pTaskManage;
 }
 
