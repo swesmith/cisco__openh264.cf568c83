@@ -226,8 +226,7 @@ static inline void McHorVer22_c (const uint8_t* pSrc, int32_t iSrcStride, uint8_
       pDst[k] = WelsClip1 ((HorFilterInput16bit_c (&iTmp[k]) + 512) >> 10);
     }
     pSrc += iSrcStride;
-    pDst += iDstStride;
-  }
+      }
 }
 
 /////////////////////luma MC//////////////////////////
