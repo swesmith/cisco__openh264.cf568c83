@@ -1131,7 +1131,7 @@ void WelsI16x16LumaPredDcLeft_c (uint8_t* pPred, const int32_t kiStride) {
   uiMean   = (8 + iSum) >> 4;
   uiMean64 = 0x0101010101010101ULL * uiMean;
 
-  iTmp = (kiStride << 4) - kiStride;
+  iTmp = (4 << kiStride) - kiStride;
   i = 15;
   do {
     ST64A8 (pPred + iTmp, uiMean64);
