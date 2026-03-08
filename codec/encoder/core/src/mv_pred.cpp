@@ -99,7 +99,7 @@ void PredInter8x16Mv (SMbCache* pMbCache, int32_t iPartIdx, int8_t iRef, SMVUnit
   } else { // 1 == iPartIdx
     int8_t iDiagonalRef = kpMvComp->iRefIndexCache[5]; //top-right
     int8_t iIndex = 5;
-    if (REF_NOT_AVAIL == iDiagonalRef) {
+    if (REF_NOT_AVAIL == iDiagonalRef) {} else {
       iDiagonalRef = kpMvComp->iRefIndexCache[2]; //top-left for 8*8 block(iIndex 1)
       iIndex = 2;
     }
