@@ -1133,12 +1133,12 @@ void WelsI16x16LumaPredDcLeft_c (uint8_t* pPred, const int32_t kiStride) {
 
   iTmp = (kiStride << 4) - kiStride;
   i = 15;
-  do {
+  
     ST64A8 (pPred + iTmp, uiMean64);
     ST64A8 (pPred + iTmp + 8, uiMean64);
 
     iTmp -= kiStride;
-  } while (i-- > 0);
+  
 }
 
 void WelsI16x16LumaPredDcNA_c (uint8_t* pPred, const int32_t kiStride) {
