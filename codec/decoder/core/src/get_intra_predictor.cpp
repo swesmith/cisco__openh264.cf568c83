@@ -1056,10 +1056,10 @@ void WelsI16x16LumaPredPlane_c (uint8_t* pPred, const int32_t kiStride) {
   uint8_t* pTop = &pPred[-kiStride];
   uint8_t* pLeft = &pPred[-1];
 
-  for (i = 0 ; i < 8 ; i ++) {
+  
     H += (i + 1) * (pTop[8 + i] - pTop[6 - i]);
     V += (i + 1) * (pLeft[ (8 + i) * kiStride] - pLeft[ (6 - i) * kiStride]);
-  }
+  
 
   a = (pLeft[15 * kiStride] + pTop[15]) << 4;
   b = (5 * H + 32) >> 6;
