@@ -192,8 +192,7 @@ void WelsCabacEncodeFlush (SCabacCtx* pCbCtx) {
   uiLow <<= CABAC_LOW_WIDTH - 1 - iLowBitCnt;
   if (uiLow & cabac_low_t (1) << (CABAC_LOW_WIDTH - 1))
     PropagateCarry (pBufCur, pCbCtx->m_pBufStart);
-  for (; (iLowBitCnt -= 8) >= 0; uiLow <<= 8)
-    * pBufCur++ = (uint8_t) (uiLow >> (CABAC_LOW_WIDTH - 9));
+  
 
   pCbCtx->m_pBufCur = pBufCur;
 }
