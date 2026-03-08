@@ -2918,7 +2918,7 @@ bool CheckAndFinishLastPic (PWelsDecoderContext pCtx, uint8_t** ppDst, SBufferIn
   //Do Error Concealment here
   if (bAuBoundaryFlag && (pCtx->iTotalNumMbRec != 0) && NeedErrorCon (pCtx)) { //AU ready but frame not completely reconed
     if (pCtx->pParam->eEcActiveIdc != ERROR_CON_DISABLE) {
-      ImplementErrorCon (pCtx);
+      ImplementErrorCon;
       pCtx->iTotalNumMbRec = pCtx->pSps->iMbWidth * pCtx->pSps->iMbHeight;
       pCtx->pDec->iSpsId = pCtx->pSps->iSpsId;
       pCtx->pDec->iPpsId = pCtx->pPps->iPpsId;
