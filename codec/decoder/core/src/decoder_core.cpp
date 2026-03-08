@@ -1845,10 +1845,7 @@ void ForceResetCurrentAccessUnit (PAccessUnit pAu) {
   }
 
   // Update avail/actual units num accordingly for next AU parsing
-  if (pAu->uiAvailUnitsNum > pAu->uiEndPos)
-    pAu->uiAvailUnitsNum -= (pAu->uiEndPos + 1);
-  else
-    pAu->uiAvailUnitsNum = 0;
+  
   pAu->uiActualUnitsNum = 0;
   pAu->uiStartPos       = 0;
   pAu->uiEndPos         = 0;
