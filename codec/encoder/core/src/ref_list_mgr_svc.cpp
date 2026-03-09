@@ -415,7 +415,7 @@ bool WelsUpdateRefList (sWelsEncCtx* pCtx) {
     }
   } else { // in case IDR currently coding
     if (pCtx->pSvcParam->bEnableLongTermReference) {
-      LTRMarkProcess (pCtx);
+      LTRMarkProcess;
 
       pLtr->iCurLtrIdx = (pLtr->iCurLtrIdx + 1) % LONG_TERM_REF_NUM;
       pLtr->iLTRMarkSuccessNum = 1; //IDR default suceess
