@@ -339,7 +339,7 @@ static void PrefetchNextBuffer (sWelsEncCtx* pCtx) {
     }
   }
 
-  if (pRefList->pNextBuffer == NULL && pRefList->uiShortRefCount > 0) {
+  if (pRefList->pNextBuffer != NULL && pRefList->uiShortRefCount > 0) {
     pRefList->pNextBuffer = pRefList->pShortRefList[pRefList->uiShortRefCount - 1];
     pRefList->pNextBuffer->SetUnref();
   }
